@@ -8,6 +8,19 @@ class Article extends Model
 {
     protected $guarded = [];
 
+    protected $fillable = [
+        'titre',
+        'resume',
+        'texte',
+        'image',
+        'media',
+        'en_ligne',
+        'user_id',
+        'rythme_id',
+        'accessibilite_id',
+        'conclusion_id',
+    ];
+
     public function editeur() {
         return $this->belongsTo(User::class, "user_id");
     }
