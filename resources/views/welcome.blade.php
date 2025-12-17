@@ -35,6 +35,12 @@
         <a href="{{ route('articles.create') }}">create</a>
     </div>
 
+    <br/>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+
+    </div>
     <form action="{{ route('accueil') }}" method="GET" class="mb-4">
         <label for="rythme-select">Filtrer par rythme :</label>
         <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="border p-2 rounded">
@@ -47,7 +53,9 @@
     </form>
 
     <div style="margin-bottom: 20px;">
-        <a href="{{ route('articles.create') }}">Créer un article</a>
+        @auth
+            <a href="{{ route('articles.create') }}">Crée un article</a>
+        @endauth
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 20px;">
