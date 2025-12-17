@@ -12,9 +12,11 @@
         <div>
             <p>Actif depuis le : {{$user -> created_at->format('d/m/Y') }} </p>
         </div>
-        <a href="{{ route('utilisateur.edit') }}">
-            Edit
-        </a>
+        @if(auth()->id() === $user->id)
+            <a href="{{ route('personnel.edit') }}">
+                Edit
+            </a>
+        @endif
     </div>
 
     <div class="flex justify-between items-center mb-8">

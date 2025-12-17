@@ -13,7 +13,7 @@
                     <p> <a href="/">Retour à l'accueil</a></p>
                     <h1>{{ $article->titre }}</h1>
                     <p>
-                        Publié par <span>{{ $article->editeur->name }}</span>
+                        Publié par <a href="{{ route('utilisateur.show', $article->editeur) }}"><span>{{ $article->editeur->name }}</span></a>
                         le {{ $article->created_at->format('d/m/Y') }}
                     </p>
 
