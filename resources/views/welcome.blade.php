@@ -29,11 +29,7 @@
             <p>Aucun article trouvé.</p>
         @endforelse
 
-    </div>
-    C'est le point de départ.
-    <div>
-        <a href="{{ route('articles.create') }}">create</a>
-    </div>
+
 
     <br/>
 
