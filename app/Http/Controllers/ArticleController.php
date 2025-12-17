@@ -43,4 +43,10 @@ class ArticleController extends Controller
 
         return redirect()->route('home')->with('succes','article cree');
     }
+
+    public function show(Article $article)
+    {
+        return view('articles.show', compact('article'));
+    }
+
 }

@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArticleController;
 
 
 Route::get('/', function () {
@@ -21,3 +22,4 @@ Route::get('/home', function () {
 })->name("home");
 
 
+Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
