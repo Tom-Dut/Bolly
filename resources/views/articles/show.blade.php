@@ -24,7 +24,7 @@
 
         <div>
             <span>Rythme : {{ $article->rythme->texte }}</span> <br />
-            <span>Accessibilité : {{ $article->accessibilite->texte }}</span> <br />
+            <span>Accessibilité : {{ $article->accessibilite->texte }}</span> <br>
             <span>Conclusion : {{ $article->conclusion->texte }}</span>
         </div>
 
@@ -42,6 +42,16 @@
 
         <div>
             <p>{!!  $article->texte !!}</p>
+        </div>
+
+        <div>
+            <h3>Likes :</h3>
+            <p>{{ $article->likes->where('pivot.nature',1)->count() }} personnes aiment cet article.</p>
+            <p>{{ $article->likes->where('pivot.nature',0)->count() }} personnes n'aiment pas cet article.</p>
+
+
+
+
         </div>
 
         <div>

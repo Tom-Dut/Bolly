@@ -24,4 +24,5 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
