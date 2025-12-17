@@ -16,4 +16,14 @@
     <div>
         <a href="{{ route('articles.create') }}">create</a>
     </div>
+    <form action="{{ route('accueil') }}" method="GET" class="mb-4">
+        <label for="rythme-select">Filtrer par rythme :</label>
+        <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="border p-2 rounded">
+            <option value="">Tous les rythmes</option>
+
+            @foreach($rythmes as $rythme)
+                <option value="{{ $rythme->id }}">{{ $rythme->texte  }}</option>
+            @endforeach
+        </select>
+    </form>
 @endsection
