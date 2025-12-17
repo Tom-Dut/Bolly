@@ -37,9 +37,10 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/personnel', [ProfilController::class, 'update'])->name('personnel.update');
     Route::patch('/personnel/password', [ProfilController::class, 'updatePassword'])->name('personnel.password.update');
     Route::delete('/personnel', [ProfilController::class, 'destroy'])->name('personnel.destroy');
+    Route::post('/articles/{article}/like', [ArticleController::class, 'like'])
+        ->name('articles.like')
+        ->middleware('auth');
 });
-Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
-
 
 Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
 Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
