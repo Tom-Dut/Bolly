@@ -13,17 +13,27 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password as RulesPassword;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use App\Models\User;
 
 
 class ProfilController {
 
+    public function showPublic(User $user) {
+        $user->loadCount(['suivis', 'suiveurs']);
+
+        $articles = $user->mesArticles()->get();
+
+        return view('utilisateur.show', [
+            'user' => $user,
+            'articles' => $articles,
+        ]);
+    }
+
     public function show(Request $request) {
         $user = $request->user();
 
-        // Charger les comptes de suivis et suiveurs
         $user->loadCount(['suivis', 'suiveurs']);
 
-        // Log de l'accès au profil pour audit
         Log::info('Profile accessed', [
             'user_id' => $user->id,
             'ip' => $request->ip(),
@@ -32,7 +42,7 @@ class ProfilController {
 
         $articles = $user->mesArticles()->get();
 
-        return view('utilisateur.show', [
+        return view('personnel.show', [
             'user' => $user,
             'articles' => $articles,
 //            'twoFactorEnabled' => $user->hasEnabledTwoFactorAuthentication(),
@@ -45,7 +55,7 @@ class ProfilController {
      * Afficher le formulaire d'édition du profil
      */
     public function edit(Request $request): View {
-        return view('utilisateur.edit', [
+        return view('personnel.edit', [
             'user' => $request->user(),
         ]);
     }
@@ -108,7 +118,7 @@ class ProfilController {
 
         // Si aucun changement, retourner avec message
         if (empty($updateData)) {
-            return redirect()->route('utilisateur.show', ['id' => $request->user()->id])->with(['alert.type' => "info", 'alert.message' => 'Aucune modification n\'a été apportée.']);
+            return redirect()->route('personnel.edit', ['id' => $request->user()->id])->with(['alert.type' => "info", 'alert.message' => 'Aucune modification n\'a été apportée.']);
         }
 
         try {
@@ -125,7 +135,7 @@ class ProfilController {
                 'timestamp' => now()->toISOString()
             ]);
 
-            return redirect()->route('utilisateur.show', ['id' => $request->user()->id])
+            return redirect()->route('personnel.show', ['id' => $request->user()->id])
                 ->with(['alert.type' => "success", 'alert.message' => 'Profil mis à jour avec succès.']);
 
         } catch (\Exception $e) {
@@ -195,7 +205,7 @@ class ProfilController {
             ]);
 
 
-            return redirect()->route('profil.show', ['id' => $request->user()->id])
+            return redirect()->route('personnel.show', ['id' => $request->user()->id])
                 ->with(['alert.type' => 'success', 'alert.message' => 'Mot de passe mis à jour avec succès.']);
 
         } catch (ValidationException $e) {
