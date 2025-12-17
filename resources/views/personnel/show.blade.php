@@ -31,4 +31,19 @@
         <p>Suiveurs : {{ $user->suiveurs_count }}</p>
     </div>
 
+    <div>
+        <h3>Utilisateurs suivis :</h3>
+        @if($user->suivis->count() > 0)
+            <ul>
+                @foreach($user->suivis as $suivi)
+                    <li>
+                        <a href="{{ route('utilisateur.show', $suivi) }}">{{ $suivi->name }}</a>
+                    </li>
+                @endforeach
+            </ul>
+        @else
+            <p>Aucun utilisateur suivi.</p>
+        @endif
+    </div>
+
 @endsection

@@ -19,7 +19,9 @@ use App\Models\User;
 class ProfilController {
 
     public function showPublic(User $user) {
+        // Charger les comptes de suivis et suiveurs
         $user->loadCount(['suivis', 'suiveurs']);
+        $user->load('suivis');
 
         $articles = $user->mesArticles()->get();
 
@@ -33,6 +35,7 @@ class ProfilController {
         $user = $request->user();
 
         $user->loadCount(['suivis', 'suiveurs']);
+        $user->load('suivis');
 
         Log::info('Profile accessed', [
             'user_id' => $user->id,
