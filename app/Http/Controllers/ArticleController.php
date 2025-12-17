@@ -47,7 +47,19 @@ class ArticleController extends Controller
     public function show(Article $article)
     {
         $article->increment('nb_vues');
-        return view('articles.show', compact('article'));
+
+        $articlesSimilaires = Article::where('id', '!=', $article->id)
+        ->where(function ($query) use ($article) {
+            $query->where('rythme_id', $article->rythme_id)
+                ->orWhere('accessibilite_id', $article->accessibilite_id)
+                ->orWhere('conclusion_id', $article->conclusion_id);
+        })
+            ->inRandomOrder()
+            ->take(3)
+            ->get();
+
+
+        return view('articles.show', compact('article','articlesSimilaires'));
     }
 
 }
