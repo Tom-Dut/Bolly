@@ -1,7 +1,18 @@
 @extends("layout.app")
 
 @section('contenu')
-    C'est le point de départ.
+    <p>
+        C'est le point de départ.
+    </p>
 
+    <br/>
 
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        @forelse ($articles->take(6) as $article)
+            <x-article-card :article="$article" />
+        @empty
+            <p>Aucun article trouvé.</p>
+        @endforelse
+
+    </div>
 @endsection
