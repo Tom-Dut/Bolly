@@ -20,37 +20,22 @@
             </div>
         </div>
     @endif
-    <br/>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
-        @forelse ($articles->take(6) as $article)
-            <x-article-card :article="$article" />
-        @empty
-            <p>Aucun article trouvé.</p>
-        @endforelse
-
-
-
-    <br/>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
-
-
-    </div>
     <form action="{{ route('accueil') }}" method="GET" class="mb-4">
         <label for="rythme-select">Filtrer par rythme :</label>
         <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="border p-2 rounded">
-            <option value="">Tous les rythmes</option>
+            <option value="" {{ request('rythme') == '' ? 'selected' : '' }}>Tous les rythmes</option>
 
             @foreach($rythmes as $rythme)
-                    <option value="{{ $rythme->id }}">{{ $rythme->texte  }}</option>
+                <option value="{{ $rythme->id }}">{{ $rythme->texte  }}</option>
+
             @endforeach
         </select>
     </form>
 
     <div style="margin-bottom: 20px;">
         @auth
-            <a href="{{ route('articles.create') }}">Crée un article</a>
+            <a href="{{ route('articles.create') }}" class="text-blue-500 underline">Créer un article</a>
         @endauth
     </div>
 
@@ -63,4 +48,3 @@
     </div>
 
 @endsection
-

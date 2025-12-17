@@ -38,13 +38,12 @@ class ArticleController extends Controller
 
             if (count($ids) !== $totalCount) {
 
-                $articles = Article::inRandomOrder()->get(); // On prend TOUT
+                $articles = Article::inRandomOrder()->get();
 
                 session()->put('selection_articles_accueil', $articles->pluck('id')->toArray());
                 session()->save();
 
             } else {
-                // SINON, si le nombre n'a pas changé, on garde l'ordre mémorisé
                 $articles = Article::whereIn('id', $ids)->get();
 
                 if ($articles->isNotEmpty()) {
