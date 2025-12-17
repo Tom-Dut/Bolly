@@ -31,6 +31,7 @@ Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('art
 Route::get('/utilisateur/{user}', [ProfilController::class, 'showPublic'])->name('utilisateur.show');
 
 Route::middleware(['auth'])->group(function () {
+    Route::post('/utilisateur/{user}/follow', [ProfilController::class, 'toggleFollow'])->name('utilisateur.follow');
     Route::get('/personnel', [ProfilController::class, 'show'])->name('personnel.show');
     Route::get('/personnel/edit', [ProfilController::class, 'edit'])->name('personnel.edit');
     Route::put('/personnel', [ProfilController::class, 'update'])->name('personnel.update');
@@ -38,4 +39,3 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/personnel', [ProfilController::class, 'destroy'])->name('personnel.destroy');
 });
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
-

@@ -273,5 +273,17 @@ class ProfilController {
         }
     }
 
+    public function toggleFollow(Request $request, User $user) {
+        $currentUser = $request->user();
+
+        if ($currentUser->id === $user->id) {
+            return back()->withErrors(['error' => 'Vous ne pouvez pas vous suivre vous-même.']);
+        }
+
+        $currentUser->suivis()->toggle($user->id);
+
+        return back();
+    }
+
 
 }
