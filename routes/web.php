@@ -7,9 +7,21 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
 
-Route::get('/', function () {
-    $articles = Article::inRandomOrder()->take(6)->get();
 
+Route::get('/', function () {
+    if (session()->has('selection_articles_accueil')) {
+        $ids = session('selection_articles_accueil');
+        $articles = Article::whereIn('id', $ids)->get();
+
+        $articles = $articles->sortBy(function ($model) use ($ids) {
+            return array_search($model->id, $ids);
+        });
+    }
+    if (!isset($articles) || $articles->isEmpty()) {
+        $articles = Article::inRandomOrder()->take(6)->get();
+
+        session(['selection_articles_accueil' => $articles->pluck('id')->toArray()]);
+    }
     return view('welcome', compact('articles'));
 })->name('accueil');
 
