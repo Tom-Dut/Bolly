@@ -7,6 +7,8 @@ use App\Models\Rythme;
 use App\Models\Accessibilite;
 use App\Models\Conclusion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
@@ -89,8 +91,8 @@ class ArticleController extends Controller
             'texte' => $request->texte,
             'image' => $imagePath,
             'media' => $request->media,
-            'en_ligne' => true,
-            'user_id' => auth()->id() ?? 1,
+            'en_ligne' => $request->en_ligne ?? 0,
+            'user_id' => auth()->id() ,
             'rythme_id' => $request->rythme_id,
             'accessibilite_id' => $request->accessibilite_id,
             'conclusion_id' => $request->conclusion_id,
@@ -115,4 +117,50 @@ class ArticleController extends Controller
 
         return view('articles.show', compact('article', 'articlesSimilaires'));
     }
+
+    public function edit(Article $article){
+        if(Auth::id() != $article->user_id){
+            abort(403);
+        }
+
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+        $en_ligne = $article->en_ligne;
+        return view('articles.edit', compact('article', 'rythmes', 'accessibilites', 'conclusions','en_ligne'));
+    }
+
+    public function update(Request $request, Article $article){
+        if(Auth::id() != $article->user_id){
+            abort(403);
+        }
+
+        $request->validate([
+            'titre' => 'required|string',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:10000',
+            'media' => 'required|url',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('image')) {
+            if($article->imagePath) Storage::disk('public')->delete($article->imagePath);
+            $imagePath = $request->file('image')->store('images', 'public');
+        }
+
+        $article->update([
+            'titre' => $request->titre,
+            'resume' => $request->resume,
+            'texte' => $request->texte,
+            'image' => $imagePath,
+            'media' => $request->media,
+            'en_ligne' => $request->en_ligne,
+        ]);
+
+        return redirect()->route('articles.show',$article)->with('success','modifié avec succes');
+    }
+
 }
