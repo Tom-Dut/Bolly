@@ -25,15 +25,23 @@ class ArticleController extends Controller
         if ($request->filled('rythme')) {
             $articles = Article::where('rythme_id', $request->rythme)
                 ->inRandomOrder()
-                ->take(6)
                 ->get();
         }
         else {
-            $articles = collect();
+            $totalCount = Article::count();
 
-            $ids = session()->get('selection_articles_accueil');
 
-            if ($ids && is_array($ids)) {
+            $ids = session()->get('selection_articles_accueil', []);
+
+            if (count($ids) !== $totalCount) {
+
+                $articles = Article::inRandomOrder()->get(); // On prend TOUT
+
+                session()->put('selection_articles_accueil', $articles->pluck('id')->toArray());
+                session()->save();
+
+            } else {
+                // SINON, si le nombre n'a pas changé, on garde l'ordre mémorisé
                 $articles = Article::whereIn('id', $ids)->get();
 
                 if ($articles->isNotEmpty()) {
@@ -41,15 +49,6 @@ class ArticleController extends Controller
                         return array_search($model->id, $ids);
                     })->values();
                 }
-            }
-
-            if ($articles->isEmpty()) {
-                $articles = Article::inRandomOrder()->take(6)->get();
-
-                $newIds = $articles->pluck('id')->toArray();
-
-                session()->put('selection_articles_accueil', $newIds);
-                session()->save(); // Sauvegarde explicite
             }
         }
 
