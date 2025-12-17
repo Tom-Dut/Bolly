@@ -46,6 +46,7 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
+        $article->increment('nb_vues');
         return view('articles.show', compact('article'));
     }
 

@@ -16,6 +16,11 @@
                 Publié par <span>{{ $article->editeur->name }}</span>
                 le {{ $article->created_at->format('d/m/Y') }}
             </p>
+
+            <p>
+                Article vu {{ $article->nb_vues }} fois
+            </p>
+
         </div>
 
         <div>
