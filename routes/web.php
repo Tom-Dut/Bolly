@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Article;
+use App\Http\Controllers\Auth\ProfilController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
@@ -24,5 +25,13 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/utilisateur', [ProfilController::class, 'show'])->name('utilisateur.show');
+    Route::get('/utilisateur/edit', [ProfilController::class, 'edit'])->name('utilisateur.edit');
+    Route::put('/utilisateur', [ProfilController::class, 'update'])->name('utilisateur.update');
+    Route::patch('/utilisateur/password', [ProfilController::class, 'updatePassword'])->name('utilisateur.password.update');
+    Route::delete('/utilisateur', [ProfilController::class, 'destroy'])->name('utilisateur.destroy');
+});
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
