@@ -1,9 +1,6 @@
 @extends("layout.app")
 
 @section('contenu')
-    <p>
-        C'est le point de départ.
-    </p>
 
     <br/>
 
