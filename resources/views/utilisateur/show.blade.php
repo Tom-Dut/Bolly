@@ -1,8 +1,6 @@
-@php use App\Models\Article; @endphp
 @extends("layout.app")
 
 @section('contenu')
-    @php($user = Auth::user())
     <div class="flex justify-between items-center mb-8">
         <div>
             {{-- L'avatar ne s'affiche pas --}}
@@ -19,8 +17,18 @@
         </a>
     </div>
 
+    <div class="flex justify-between items-center mb-8">
+        @foreach($articles as $article)
+            <x-article-card :article="$article" />
+        @endforeach
+    </div>
 
-    {{-- Mettre les cartes des articles que l'utilisateur a écrit --}}
-    {{-- Mettre le nombre de personnes qu'il suit et qui le suivent --}}
+
+    <div>
+
+        <p>Suivis : {{ $user->suivis_count }}</p>
+
+        <p>Suiveurs : {{ $user->suiveurs_count }}</p>
+    </div>
 
 @endsection

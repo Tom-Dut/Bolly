@@ -20,6 +20,9 @@ class ProfilController {
     public function show(Request $request) {
         $user = $request->user();
 
+        // Charger les comptes de suivis et suiveurs
+        $user->loadCount(['suivis', 'suiveurs']);
+
         // Log de l'accès au profil pour audit
         Log::info('Profile accessed', [
             'user_id' => $user->id,
@@ -27,8 +30,11 @@ class ProfilController {
             'timestamp' => now()->toISOString()
         ]);
 
+        $articles = $user->mesArticles()->get();
+
         return view('utilisateur.show', [
             'user' => $user,
+            'articles' => $articles,
 //            'twoFactorEnabled' => $user->hasEnabledTwoFactorAuthentication(),
 //            'recoveryCodesCount' => $this->getRecoveryCodesCount($user),
 //            'sessions' => $this->getActiveSessions($request), // Optionnel
