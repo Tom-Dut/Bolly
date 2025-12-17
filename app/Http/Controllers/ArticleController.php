@@ -7,8 +7,9 @@ use App\Models\Rythme;
 use App\Models\Accessibilite;
 use App\Models\Conclusion;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -161,6 +162,45 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('articles.show',$article)->with('success','modifié avec succes');
+    }
+
+
+    public function like(Request $request, Article $article)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['error' => 'Unauthenticated'], 401);
+        }
+
+        $nature = (int) $request->input('nature');
+
+        $currentChoice = null;
+
+        $existingVote = $user->belongsToMany(Article::class, 'likes')
+            ->where('article_id', $article->id)
+            ->withPivot('nature')
+            ->first();
+
+        if ($existingVote) {
+            if ((int)$existingVote->pivot->nature === $nature) {
+                $user->belongsToMany(Article::class, 'likes')->detach($article->id);
+                $currentChoice = null;
+            } else {
+                $user->belongsToMany(Article::class, 'likes')
+                    ->updateExistingPivot($article->id, ['nature' => $nature]);
+                $currentChoice = $nature;
+            }
+        } else {
+            $user->belongsToMany(Article::class, 'likes')
+                ->attach($article->id, ['nature' => $nature]);
+            $currentChoice = $nature;
+        }
+
+        return response()->json([
+            'likesCount'    => $article->belongsToMany(User::class, 'likes')->where('nature', 1)->count(),
+            'dislikesCount' => $article->belongsToMany(User::class, 'likes')->where('nature', 0)->count(),
+            'userChoice'    => $currentChoice
+        ]);
     }
 
 }
