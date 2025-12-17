@@ -33,4 +33,15 @@
         <p>Suiveurs : {{ $user->suiveurs_count }}</p>
     </div>
 
+    @auth
+        @if(auth()->id() !== $user->id)
+            <form action="{{ route('utilisateur.follow', $user) }}" method="POST" class="mt-4">
+                @csrf
+                <button type="submit">
+                    {{ auth()->user()->suivis()->where('suivi_id', $user->id)->exists() ? 'Ne plus suivre' : 'Suivre' }}
+                </button>
+            </form>
+        @endif
+    @endauth
+
 @endsection
