@@ -27,7 +27,6 @@ Route::get('/articles/create', [ArticleController::class, 'create'])->name('arti
 Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
-// --- ANCIEN BLOC / BLOC UTILISATEUR ---
 Route::middleware(['auth'])->group(function () {
     Route::get('/utilisateur', [ProfilController::class, 'show'])->name('utilisateur.show');
     Route::get('/utilisateur/edit', [ProfilController::class, 'edit'])->name('utilisateur.edit');
@@ -36,10 +35,8 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/utilisateur', [ProfilController::class, 'destroy'])->name('utilisateur.destroy');
 });
 
-// Profil public (J'ai renommé le name pour éviter le conflit avec 'utilisateur.show' du dessus)
 Route::get('/utilisateur/{user}', [ProfilController::class, 'showPublic'])->name('utilisateur.show.public');
 
-// --- NOUVEAU BLOC PERSONNEL & INTERACTIONS ---
 Route::middleware(['auth'])->group(function () {
     Route::post('/utilisateur/{user}/follow', [ProfilController::class, 'toggleFollow'])->name('utilisateur.follow');
     
@@ -49,7 +46,6 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/personnel/password', [ProfilController::class, 'updatePassword'])->name('personnel.password.update');
     Route::delete('/personnel', [ProfilController::class, 'destroy'])->name('personnel.destroy');
 
-    // LE LIKE EST ICI : Il est protégé par le middleware 'auth' juste au dessus !
     Route::post('/articles/{article}/like', [ArticleController::class, 'like'])
         ->name('articles.like');
 
@@ -59,5 +55,3 @@ Route::middleware(['auth'])->group(function () {
 
 Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
 Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
-
-// require __DIR__.'/auth.php'; // <--- LIGNE COMMENTÉE POUR ÉVITER L'ERREUR 500
