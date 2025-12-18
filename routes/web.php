@@ -25,7 +25,12 @@ Route::get('/utilisateur/{user}', [ProfilController::class, 'showPublic'])->name
 
 Route::middleware(['auth'])->group(function () {
     
-    Route::get('/utilisateur', [ProfilController::class, 'show'])->name('utilisateur.show'); // Gardé pour compatibilité
+    Route::get('/utilisateur', [ProfilController::class, 'show'])->name('utilisateur.show');
+    Route::get('/utilisateur/edit', [ProfilController::class, 'edit'])->name('utilisateur.edit');
+    Route::put('/utilisateur', [ProfilController::class, 'update'])->name('utilisateur.update');
+    Route::patch('/utilisateur/password', [ProfilController::class, 'updatePassword'])->name('utilisateur.password.update');
+    Route::delete('/utilisateur', [ProfilController::class, 'destroy'])->name('utilisateur.destroy');
+
     Route::get('/personnel', [ProfilController::class, 'show'])->name('personnel.show');
     Route::get('/personnel/edit', [ProfilController::class, 'edit'])->name('personnel.edit');
     Route::put('/personnel', [ProfilController::class, 'update'])->name('personnel.update');
