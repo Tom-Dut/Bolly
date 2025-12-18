@@ -1,14 +1,46 @@
 @extends("layout.app")
 
 @section('contenu')
-<form action="{{route("register")}}" method="post">
-    @csrf
-    <input type="text" name="name" required placeholder="Name" /><br />
-    <input type="email" name="email" required placeholder="Email" /><br />
-    <input type="password" name="password" required placeholder="password" /><br />
-    <input type="password" name="password_confirmation" required placeholder="password" /><br />
-    <input type="submit" /><br />
-</form>
-Déjà un compte ? <a href="{{route("login")}}">Connectez vous</a>
+
+<div class="auth-container">
+    <div class="bollywood-auth-card">
+        
+        <p class="auth-subtitle">
+            Déjà un compte? <a href="{{route("login")}}">connectez vous</a>
+        </p>
+
+        <form action="{{route("register")}}" method="post">
+            @csrf
+            
+            <div class="input-group">
+                <input type="text" name="name" required placeholder="Name" class="input-field input-green" />
+                @error('name')
+                <p class="error-msg">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" required placeholder="Email" class="input-field input-blue" />
+                @error('email')
+                <p class="error-msg">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" required placeholder="Password" class="input-field input-green" />
+                @error('password')
+                <p class="error-msg">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password_confirmation" required placeholder="Confirm Password" class="input-field input-blue" />
+            </div>
+
+            <input type="submit" value="Envoyer" class="btn-submit" />
+        </form>
+        
+    </div>
+</div>
 
 @endsection

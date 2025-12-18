@@ -11,6 +11,8 @@ class Avis extends Model
 
     protected $guarded = [];
 
+    protected $fillable = ['contenu', 'user_id', 'article_id'];
+
     public function user() {
         return $this->belongsTo(User::class);
     }

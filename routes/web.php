@@ -1,29 +1,17 @@
 <?php
 
+use App\Http\Controllers\AvisController;
 use App\Models\Article;
 use App\Http\Controllers\Auth\ProfilController;
+use App\Models\Rythme;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 
 
 
-Route::get('/', function () {
-    if (session()->has('selection_articles_accueil')) {
-        $ids = session('selection_articles_accueil');
-        $articles = Article::whereIn('id', $ids)->get();
-
-        $articles = $articles->sortBy(function ($model) use ($ids) {
-            return array_search($model->id, $ids);
-        });
-    }
-    if (!isset($articles) || $articles->isEmpty()) {
-        $articles = Article::inRandomOrder()->take(6)->get();
-
-        session(['selection_articles_accueil' => $articles->pluck('id')->toArray()]);
-    }
-    return view('welcome', compact('articles'));
-})->name('accueil');
+Route::get('/', [ArticleController::class, 'index'])->name('accueil');
 
 Route::get('/contact', function () {
     return view('contact');
@@ -49,3 +37,22 @@ Route::middleware(['auth'])->group(function () {
 });
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
+Route::get('/utilisateur/{user}', [ProfilController::class, 'showPublic'])->name('utilisateur.show');
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('/utilisateur/{user}/follow', [ProfilController::class, 'toggleFollow'])->name('utilisateur.follow');
+    Route::get('/personnel', [ProfilController::class, 'show'])->name('personnel.show');
+    Route::get('/personnel/edit', [ProfilController::class, 'edit'])->name('personnel.edit');
+    Route::put('/personnel', [ProfilController::class, 'update'])->name('personnel.update');
+    Route::patch('/personnel/password', [ProfilController::class, 'updatePassword'])->name('personnel.password.update');
+    Route::delete('/personnel', [ProfilController::class, 'destroy'])->name('personnel.destroy');
+    Route::post('/articles/{article}/like', [ArticleController::class, 'like'])
+        ->name('articles.like')
+        ->middleware('auth');
+
+    Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
+        ->name('articles.avis.store');
+});
+
+Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
