@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $article->titre }}</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         .btn-like-active { background-color: #22c55e !important; color: white !important; border-color: #16a34a !important; }
         .btn-dislike-active { background-color: #ef4444 !important; color: white !important; border-color: #dc2626 !important; }
@@ -68,7 +68,7 @@
                     }" class="flex gap-4">
 
                     <button @click.prevent="
-                        fetch('/articles/{{ $article->id }}/like', {
+                        fetch('{{ route('articles.like', $article->id) }}', {
                         method: 'POST',
                         headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: JSON.stringify({ nature: 1 })
@@ -82,10 +82,11 @@
                             :class="userChoice === 1 ? 'btn-like-active' : 'btn-neutral'"
                             style="padding: 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: 1px solid #ccc; transition: 0.3s;">
                         👍 <span>J'aime</span> (<span x-text="likes"></span>)
-                        </button>
+                    </button>
 
-                        <button @click.prevent="
-                        fetch('/articles/{{ $article->id }}/like', {
+
+                    <button @click.prevent="
+                        fetch('{{ route('articles.like', $article->id) }}', {
                             method: 'POST',
                             headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: JSON.stringify({ nature: 0 })
@@ -119,56 +120,56 @@
         </div>
 
 
-<div class="comment-box">
-    <h3>Commentaires ({{ $article->avis->count() }})</h3>
+        <div class="comment-box">
+            <h3>Commentaires ({{ $article->avis->count() }})</h3>
 
-    @if(session('success'))
-        <div class="alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @auth
-        <form action="{{ route('articles.avis.store', $article) }}" method="POST" style="margin-bottom: 2rem;">
-            @csrf
-            <div>
-                <label for="contenu" style="font-weight: bold;">Ajouter un commentaire :</label>
-                <textarea
-                        name="contenu"
-                        id="contenu"
-                        rows="3"
-                        class="form-control"
-                        placeholder="Partagez votre avis..."
-                        required></textarea>
-
-                <button type="submit" class="btn-submit">
-                    Envoyer
-                </button>
-            </div>
-        </form>
-    @endauth
-
-    @guest
-        <p style="background-color: #f9fafb; padding: 1rem; border-radius: 0.5rem; text-align: center;">
-            Vous devez être <a href="{{ route('login') }}" style="color: blue; text-decoration: underline;">connecté</a> pour laisser un commentaire.
-        </p>
-    @endguest
-
-    <div style="margin-top: 1rem;">
-        @forelse($article->avis as $avis)
-            <div style="border-bottom: 1px solid #e5e7eb; padding: 1rem 0;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                    <span style="font-weight: bold;">{{ $avis->user->name }} / Publié il y a : {{ $avis->created_at->diffForHumans() }}</span>
+            @if(session('success'))
+                <div class="alert-success">
+                    {{ session('success') }}
                 </div>
-                <p style="margin: 0;">{{ $avis->contenu }}</p>
-            </div>
-        @empty
-            <p style="font-style: italic; color: gray;">Soyez le premier à commenter cet article !</p>
-        @endforelse
-    </div>
-</div>
+            @endif
 
-</div>
+            @auth
+                <form action="{{ route('articles.avis.store', $article) }}" method="POST" style="margin-bottom: 2rem;">
+                    @csrf
+                    <div>
+                        <label for="contenu" style="font-weight: bold;">Ajouter un commentaire :</label>
+                        <textarea
+                                name="contenu"
+                                id="contenu"
+                                rows="3"
+                                class="form-control"
+                                placeholder="Partagez votre avis..."
+                                required></textarea>
+
+                        <button type="submit" class="btn-submit">
+                            Envoyer
+                        </button>
+                    </div>
+                </form>
+            @endauth
+
+            @guest
+                <p style="background-color: #f9fafb; padding: 1rem; border-radius: 0.5rem; text-align: center;">
+                    Vous devez être <a href="{{ route('login') }}" style="color: blue; text-decoration: underline;">connecté</a> pour laisser un commentaire.
+                </p>
+            @endguest
+
+            <div style="margin-top: 1rem;">
+                @forelse($article->avis as $avis)
+                    <div style="border-bottom: 1px solid #e5e7eb; padding: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="font-weight: bold;">{{ $avis->user->name }} / Publié il y a : {{ $avis->created_at->diffForHumans() }}</span>
+                        </div>
+                        <p style="margin: 0;">{{ $avis->contenu }}</p>
+                    </div>
+                @empty
+                    <p style="font-style: italic; color: gray;">Soyez le premier à commenter cet article !</p>
+                @endforelse
+            </div>
+        </div>
+
+    </div>
 </div>
 
 <div>
