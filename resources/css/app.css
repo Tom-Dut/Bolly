@@ -1,83 +1,163 @@
-html {
-    position: relative;
-    min-height: 100%;
+/* Global Layout for Sticky Footer */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Corben', serif;
+    /* Default font if applicable */
 }
 
 body {
-    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 main {
-    min-height: 80vh;
+    flex: 1;
+    /* Pushes the footer to the bottom */
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: #FFF5E5;
+    /* Beige background */
 }
 
-footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 30px;
-    background-color: #f5f5f5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
+/* HEADER STYLES */
 header {
-    background-color: #FFA238;
-    padding: 20px 2rem;
+    background: linear-gradient(90deg, #996122 0%, #FFA238 100%);
+    /* Brown to Orange */
+    padding: 1.25rem 2rem;
+    /* 20px 32px */
     display: flex;
     align-items: center;
     justify-content: space-between;
-
 }
 
-
-.app-info {
-    font-weight: bold;
-    font-size: 1.5em;
-    color: #333;
-    padding: 10px;
-    border: 1px solid #333;
-    border-radius: 5px;
-    box-shadow: #333333 2px 2px 2px;
+header h1#title {
+    margin: 0;
+    padding: 0;
+    font-family: serif;
+    font-size: 2.25rem;
+    /* ~4xl */
+    font-weight: 400;
 }
 
-.menu {
+header nav {
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 0 auto;
 }
 
-.menu a {
-    text-decoration: none;
+header nav a {
     color: black;
-    font-family: sans-serif;
+    text-decoration: none;
     margin: 0 1.5rem;
-    font-size: 1.1em;
+    font-size: 1.125rem;
+    /* ~lg */
+    font-family: sans-serif;
 }
 
-#title {
-    padding-left: 0;
-    margin: 0;
+header .auth-links {
+    display: flex;
+    align-items: center;
+}
+
+header .auth-links a {
+    color: black;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-size: 1.25rem;
+    /* ~xl */
     font-family: serif;
-    font-size: 2.5em;
+}
+
+/* FOOTER STYLES */
+footer {
+    width: 100%;
+    background: linear-gradient(90deg, rgba(13, 61, 23, 0.67) 0%, rgba(36, 163, 61, 0.67) 100%);
+    /* Dark Green to Light Green */
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 5rem;
+    /* Adjust padding to match screenshot indentation */
+    margin-bottom: 4rem;
+    /* Space between content and copyright */
+}
+
+/* Social Section (Left) */
+.footer-section.social {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-section h3 {
+    margin: 0 0 1rem 0;
+    font-family: serif;
+    font-size: 1.4rem;
+    font-weight: normal;
+    color: black;
+}
+
+.footer-section.social .icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-section.social .icons a {
+    color: black;
+    text-decoration: none;
+    font-size: 2rem;
+    /* Large icons */
+}
+
+/* Links Section (Right) */
+.footer-section.links {
+    display: flex;
+    gap: 4rem;
+    /* Wide spacing between links */
+    padding-top: 0.25rem;
+    /* Slight alignment adjustment to match h3 text baseline */
+}
+
+.footer-section.links a {
+    text-decoration: none;
+    color: black;
+    font-family: serif;
+    font-size: 1.7rem;
     font-weight: normal;
 }
 
-.auth-links {
+/* Legal Section (Right) */
+.footer-section.legal {
     display: flex;
-    align-items: center;
-    margin-left: auto;
+    justify-content: flex-end;
+    align-items: flex-start;
 }
 
-.auth-links a {
+.footer-section.legal a {
     text-decoration: none;
     color: black;
     font-family: serif;
-    font-size: 1.2em;
-    margin-left: 1rem;
+    font-size: 1.5rem;
+    font-weight: normal;
+}
+
+/* Copyright Bar */
+.footer-copyright {
+    text-align: center;
+    font-family: serif;
+    font-size: 1rem;
+    color: black;
+    font-weight: normal;
+    font-style: italic;
+    font-size: 1.25rem;
 }
