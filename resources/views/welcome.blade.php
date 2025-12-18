@@ -37,7 +37,7 @@
             </select>
         </form>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <div class="article-grid">
             @forelse ($articles as $article)
                 <x-article-card :article="$article" />
             @empty

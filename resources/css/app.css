@@ -76,10 +76,10 @@ main {
 .article-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 30px;
     width: 100%;
-    /* Full width of container */
     margin-bottom: 20px;
+    justify-items: stretch;
 }
 
 /* Responsive adjustment for grid */
@@ -101,14 +101,21 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
+    /* Anchor for logo */
+    z-index: 20;
 }
 
-header h1#title {
-    margin: 0;
-    padding: 0;
-    font-family: serif;
-    font-size: 2.25rem;
-    font-weight: 400;
+header .logo {
+    height: 160px;
+    /* Larger size */
+    width: auto;
+    object-fit: contain;
+    position: absolute;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
 }
 
 header nav {
@@ -116,6 +123,7 @@ header nav {
     justify-content: center;
     align-items: center;
     margin: 0 auto;
+    /* Centers nav between start and auth */
 }
 
 header nav a {
@@ -140,34 +148,20 @@ header nav a:hover {
 /* Article Card Style (Fine Bollywood) */
 .bollywood-article-card {
     display: block;
-    /* Ensure block layout */
-    width: 300px;
-    margin-bottom: 20px;
+    width: 100%;
+    /* Adapts to grid */
+    margin-bottom: 0;
+    /* Grid handles spacing */
     padding: 15px;
     border-radius: 20px;
     background-color: #fff8e7;
     box-sizing: border-box;
 
-    /* Base Styles - Border Defined by nth-child below */
-    transition: transform 0.2s;
-}
-
-/* 1. Green (Default/First) */
-.bollywood-article-card:nth-child(3n+1) {
-    border: 3px solid #00a651;
-    box-shadow: 0 0 0 2px #00a651, inset 0 0 0 1px #fff8e7;
-}
-
-/* 2. Blue */
-.bollywood-article-card:nth-child(3n+2) {
+    /* Fixed Blue Border */
     border: 3px solid #53A8EE;
     box-shadow: 0 0 0 2px #53A8EE, inset 0 0 0 1px #fff8e7;
-}
 
-/* 3. Violet */
-.bollywood-article-card:nth-child(3n+3) {
-    border: 3px solid #9370db;
-    box-shadow: 0 0 0 2px #9370db, inset 0 0 0 1px #fff8e7;
+    transition: transform 0.2s;
 }
 
 .bollywood-article-card:hover {
@@ -192,14 +186,23 @@ header nav a:hover {
 header .auth-links {
     display: flex;
     align-items: center;
+    gap: 15px;
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 header .auth-links a {
     color: black;
     text-decoration: none;
-    margin-left: 1rem;
+    margin-left: 0;
+    /* Handled by gap */
     font-size: 1.25rem;
     font-family: serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 footer {
@@ -253,7 +256,8 @@ footer {
     transition: background-color 0.2s;
 }
 
-#split-divider:hover, #split-divider.active {
+#split-divider:hover,
+#split-divider.active {
     background-color: #999;
 }
 
@@ -495,13 +499,13 @@ footer {
 .article-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto 50px auto;
-    /* Centered with bottom margin */
-    justify-items: center;
-    /* Center items in their cells */
+    gap: 30px;
+    width: 100%;
+    margin-bottom: 20px;
+    justify-items: stretch;
 }
+
+
 
 /* Responsive adjustment for grid */
 @media (max-width: 950px) {

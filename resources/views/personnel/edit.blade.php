@@ -4,26 +4,24 @@
 @section('contenu')
     @php($user = Auth::user())
 
-    <form method="POST" action="{{ route('personnel.update') }}">
+    <form method="POST" action="{{ route('personnel.update') }}" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
         <div>
             <div>
-                @if($user->avatar)
-                    <img src="{{ $user->avatar }}" alt="Avatar">
-                @endif
+                <img src="{{ $user->avatar_url }}" alt="Avatar" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="flex-1">
                 <label>Photo de profil</label>
                 <div class="flex items-center">
                     <label for="avatar">
-                        Choose File
+                        Choisir le fichier
                     </label>
+                    <input type="file" id="avatar" name="avatar" class="hidden" onchange="document.getElementById('file-name').textContent = this.files[0].name">
                     <span id="file-name" class="text-sm text-gray-500">Pas de fichier choisi</span>
                 </div>
-                <input type="file" id="avatar" name="avatar" accept="image/*" class="hidden"
-                       onchange="document.getElementById('file-name').textContent = this.files.length ? this.files[0].name : 'No file chosen'">
+
                 <p class="text-xs text-gray-500 mt-1">JPG, PNG or GIF (Max. 2Mo)</p>
             </div>
         </div>
@@ -40,7 +38,7 @@
 
         <div class="flex justify-end pt-4">
             <button type="submit">
-                Savegarder les changements
+                Sauvegarder les changements
             </button>
         </div>
     </form>

@@ -100,7 +100,7 @@ class ProfilController {
                 'max:255',
                 'unique:users,email,' . $user->id,
             ],
-            'avatar',
+            'avatar' => ['nullable', 'image', 'max:2048'],
         ], [
             'name.required' => 'Le nom est obligatoire.',
             'name.regex' => 'Le nom ne peut contenir que des lettres, espaces, tirets et apostrophes.',
@@ -134,8 +134,11 @@ class ProfilController {
         }
 
         if ($request->hasFile('avatar')) {
-
-            $updateData['avatar'] = $validated['avatar'];
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $updateData['avatar'] = $path;
             $changes[] = 'avatar';
         }
 
