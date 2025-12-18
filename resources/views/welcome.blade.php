@@ -25,8 +25,9 @@
 
         <form action="{{ route('accueil') }}" method="GET" class="filter-section mb-6">
             <label for="rythme-select" class="filter-label font-bold mr-2">Quelle Rythme Aujourd'hui ?</label>
-            <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="border p-2 rounded">
+            <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="bollywood-select">
                 <option value="" {{ request('rythme') == '' ? 'selected' : '' }}>Tous les rythmes</option>
+
 
                 @foreach($rythmes as $rythme)
                     <option value="{{ $rythme->id }}" {{ request('rythme') == $rythme->id ? 'selected' : '' }}>
@@ -53,7 +54,7 @@
 
             </div>
         @endauth
-        
+
     </div>
 
     </div>

@@ -50,3 +50,9 @@ Route::middleware(['auth'])->group(function () {
 
 Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
 Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
+Route::middleware(['auth'])->delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+Route::get('/notifications/{id}/read', function ($id) {
+    $notification = auth()->user()->notifications()->findOrFail($id);
+    $notification->markAsRead();
+    return redirect()->route('articles.show', $notification->data['article_id']);
+})->middleware('auth')->name('notifications.read');

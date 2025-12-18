@@ -16,6 +16,23 @@
         </a>
     </div>
 
+    <div class="mb-6">
+        <h3 class="font-bold text-xl mb-4">🔔 Notifications</h3>
+
+        <div class="bg-white rounded shadow p-4">
+            @forelse($notifications as $notif)
+                <div class="border-b py-2 flex justify-between items-center">
+                    <p>{{ $notif->data['message'] }}</p>
+                    <a href="{{ route('notifications.read', $notif->id) }}" class="text-blue-600 text-sm font-bold">
+                        Allez voir la notification
+                    </a>
+                </div>
+            @empty
+                <p class="text-gray-500">Aucune nouvelle notification.</p>
+            @endforelse
+        </div>
+    </div>
+
     <div class="flex justify-between items-center mb-8">
         @foreach($articles as $article)
             <x-article-card :article="$article" />

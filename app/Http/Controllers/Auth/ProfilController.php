@@ -45,6 +45,8 @@ class ProfilController {
 
         $articles = $user->mesArticles()->get();
 
+        $notifications = $user->unreadNotifications;
+
         $mesRythmesIds = $user->likes()
             ->where('nature', 1)
             ->pluck('articles.rythme_id')
@@ -65,6 +67,7 @@ class ProfilController {
             'user' => $user,
             'articles' => $articles,
             'usersSimilaires' => $usersSimilaires,
+            'notifications' => $notifications,
 //            'twoFactorEnabled' => $user->hasEnabledTwoFactorAuthentication(),
 //            'recoveryCodesCount' => $this->getRecoveryCodesCount($user),
 //            'sessions' => $this->getActiveSessions($request), // Optionnel
