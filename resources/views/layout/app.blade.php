@@ -14,7 +14,7 @@
     <a href="{{route('accueil')}}"><img src="{{asset('images/logo.jpg')}}" alt="Logo" class="logo"></a>
 <nav class="menu">
     <a href="{{route('accueil')}}" class="{{ Request::routeIs('accueil') ? 'active' : '' }}">Accueil</a>
-    <a href="{{route('test-vite')}}" class="{{ Request::routeIs('test-vite') ? 'active' : '' }}">Article</a>
+    <a href="{{route('article')}}" class="{{ Request::routeIs('article') ? 'active' : '' }}">Article</a>
     <a href="#">Contact</a>
 </nav>
     <div class="auth-links">

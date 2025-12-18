@@ -11,7 +11,9 @@
         <a href="{{ route('articles.edit',$article) }}" style="font-size: 0.9rem; color: #00a651; margin-left: 10px;">edit</a>
             @endif
     @endauth
-    <img src="{{ asset($article->image) }}"
-         alt="{{ $article->titre }}">
+    <a href="{{ route('articles.show', $article) }}">
+        <img src="{{ asset($article->image) }}"
+             alt="{{ $article->titre }}">
+    </a>
 </div>
 @endif
