@@ -14,10 +14,85 @@ body {
 
 main {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    /* Removed display: flex to fix layout ordering */
     background-color: #FFF5E5;
+}
+
+/* Filter Section */
+.filter-section {
+    width: 100%;
+    max-width: 300px;
+    text-align: left;
+    align-self: flex-start;
+    /* Align to left in the flex container */
+    margin-bottom: 2rem;
+}
+
+.filter-label {
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.bollywood-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #53A8EE;
+    font-family: 'Georgia', serif;
+}
+
+/* Welcome Page Layout */
+.welcome-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center children horizontally */
+}
+
+/* New Idea Container - Bottom Centered */
+.new-idea-container {
+    border: 3px solid #00a651;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    /* Space after grid */
+    text-align: center;
+    background-color: #fff8e7;
+    width: 100%;
+    max-width: 500px;
+}
+
+.new-idea-container h2 {
+    font-family: 'Georgia', serif;
+    color: #333;
+    margin-top: 0;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    /* Full width of container */
+    margin-bottom: 20px;
+}
+
+/* Responsive adjustment for grid */
+@media (max-width: 950px) {
+    .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 header {
@@ -49,6 +124,69 @@ header nav a {
     margin: 0 1.5rem;
     font-size: 1.125rem;
     font-family: sans-serif;
+    padding-bottom: 5px;
+    /* Add space for border */
+    border-bottom: 5px solid transparent;
+    /* Reserve space to prevent jump */
+    transition: border-color 0.3s;
+}
+
+header nav a.active,
+header nav a:hover {
+    /* Bollywood Underline Style */
+    border-bottom: 5px dotted #00a651;
+}
+
+/* Article Card Style (Fine Bollywood) */
+.bollywood-article-card {
+    display: block;
+    /* Ensure block layout */
+    width: 300px;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 20px;
+    background-color: #fff8e7;
+    box-sizing: border-box;
+
+    /* Base Styles - Border Defined by nth-child below */
+    transition: transform 0.2s;
+}
+
+/* 1. Green (Default/First) */
+.bollywood-article-card:nth-child(3n+1) {
+    border: 3px solid #00a651;
+    box-shadow: 0 0 0 2px #00a651, inset 0 0 0 1px #fff8e7;
+}
+
+/* 2. Blue */
+.bollywood-article-card:nth-child(3n+2) {
+    border: 3px solid #53A8EE;
+    box-shadow: 0 0 0 2px #53A8EE, inset 0 0 0 1px #fff8e7;
+}
+
+/* 3. Violet */
+.bollywood-article-card:nth-child(3n+3) {
+    border: 3px solid #9370db;
+    box-shadow: 0 0 0 2px #9370db, inset 0 0 0 1px #fff8e7;
+}
+
+.bollywood-article-card:hover {
+    transform: translateY(-5px);
+}
+
+.bollywood-article-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.bollywood-article-card a {
+    text-decoration: none;
+    color: #333;
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
 }
 
 header .auth-links {
@@ -195,7 +333,6 @@ footer {
     justify-content: center;
     align-items: center;
     min-height: 60vh;
-    background-color: #fff8e7;
     padding: 20px;
 }
 
@@ -313,8 +450,11 @@ footer {
     border-color: #9370db;
 }
 
+.bollywood-btn,
 .btn-submit {
-    display: block;
+    display: inline-block;
+    /* Changed to inline-block for reuse */
+    text-align: center;
     width: 250px;
     margin: 30px auto 0;
     padding: 15px;
@@ -322,6 +462,8 @@ footer {
     font-size: 1.4rem;
     font-family: 'Georgia', serif;
     cursor: pointer;
+    text-decoration: none;
+    /* For A tags */
     transition: transform 0.2s, background 0.3s, color 0.3s;
     border-radius: 50px;
     border: 6px dotted #00a651;
@@ -338,6 +480,7 @@ footer {
     box-shadow: 0 0 0 4px #9370db, inset 0 0 0 4px #9370db;
 }
 
+.bollywood-btn:hover,
 .btn-submit:hover {
     transform: scale(1.05);
     /* Maintain filled look on hover */
@@ -346,4 +489,48 @@ footer {
     /* Fill center with violet on hover? */
     box-shadow: 0 0 0 4px #9370db, inset 0 0 0 4px #9370db;
     color: white;
+}
+
+/* Article Grid Layout */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto 50px auto;
+    /* Centered with bottom margin */
+    justify-items: center;
+    /* Center items in their cells */
+}
+
+/* Responsive adjustment for grid */
+@media (max-width: 950px) {
+    .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* New Idea Container */
+.new-idea-container {
+    border: 3px solid #00a651;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 500px;
+    /* Or match grid width? */
+    text-align: center;
+    background-color: #fff8e7;
+    /* Ensure bg matches */
+}
+
+.new-idea-container h2 {
+    font-family: 'Georgia', serif;
+    color: #333;
+    margin-top: 0;
 }

@@ -1,3 +1,6 @@
+@extends("layout.app")
+
+@section('contenu')
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -192,3 +195,4 @@
 
 </body>
 </html>
+@endsection

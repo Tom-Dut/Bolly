@@ -21,29 +21,38 @@
         </div>
     @endif
 
-    <form action="{{ route('accueil') }}" method="GET" class="mb-4">
-        <label for="rythme-select">Filtrer par rythme :</label>
-        <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="border p-2 rounded">
-            <option value="" {{ request('rythme') == '' ? 'selected' : '' }}>Tous les rythmes</option>
+    <div class="welcome-container">
+        
+        <!-- Filter Section (Top) -->
+        <form action="{{ route('accueil') }}" method="GET" class="filter-section">
+            <label for="rythme-select" class="filter-label">Quelle Rythme Aujourd'hui ?</label>
+            <select id="rythme-select" name="rythme" onchange="this.form.submit()" class="bollywood-select">
+                <option value="" {{ request('rythme') == '' ? 'selected' : '' }}>Tous les rythmes</option>
+    
+                @foreach($rythmes as $rythme)
+                    <option value="{{ $rythme->id }}">{{ $rythme->texte  }}</option>
+    
+                @endforeach
+            </select>
+        </form>
 
-            @foreach($rythmes as $rythme)
-                <option value="{{ $rythme->id }}">{{ $rythme->texte  }}</option>
-            @endforeach
-        </select>
-    </form>
+        <!-- Article Grid (Middle) -->
+        <div class="article-grid">
+            @forelse ($articles as $article)
+                <x-article-card :article="$article" />
+            @empty
+                <p>Aucun article trouvé.</p>
+            @endforelse
+        </div>
 
-    <div style="margin-bottom: 20px;">
-        @auth
-            <a href="{{ route('articles.create') }}" class="text-blue-500 underline">Créer un article</a>
-        @endauth
-    </div>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
-        @forelse ($articles as $article)
-            <x-article-card :article="$article" />
-        @empty
-            <p>Aucun article trouvé.</p>
-        @endforelse
+        <!-- New Idea Section (Bottom) -->
+        <div class="new-idea-container">
+            @auth
+                <h2>Une Nouvelle Idée ?</h2>
+                <a href="{{ route('articles.create') }}" class="bollywood-btn">Créer un article</a>
+            @endauth
+        </div>
+        
     </div>
 
 @endsection

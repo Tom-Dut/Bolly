@@ -13,8 +13,8 @@
 <header>
     <h1 id="title">Blogywood</h1>
 <nav class="menu">
-    <a href="{{route('accueil')}}">Accueil</a>
-    <a href="{{route('test-vite')}}">Article</a>
+    <a href="{{route('accueil')}}" class="{{ Request::routeIs('accueil') ? 'active' : '' }}">Accueil</a>
+    <a href="{{route('test-vite')}}" class="{{ Request::routeIs('test-vite') ? 'active' : '' }}">Article</a>
     <a href="#">Contact</a>
 </nav>
     <div class="auth-links">
