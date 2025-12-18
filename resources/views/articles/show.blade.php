@@ -1,13 +1,7 @@
 @extends("layout.app")
 
 @section('contenu')
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $article->titre }}</title>
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
     <style>
         .btn-like-active { background-color: #22c55e !important; color: white !important; border-color: #16a34a !important; }
         .btn-dislike-active { background-color: #ef4444 !important; color: white !important; border-color: #dc2626 !important; }
@@ -204,26 +198,4 @@
         </div>
 
     </div>
-</div>
-
-<div>
-    <h3>Articles Similaires :</h3>
-
-    @if($articlesSimilaires->count() > 0)
-        <ul>
-            @foreach($articlesSimilaires as $similaire)
-                <li>
-                    <a href="{{ route('articles.show', $similaire ) }}">
-                        {{ $similaire->titre }}
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    @else
-        <p>Pas d'autres articles similaires pour l'instant.</p>
-    @endif
-</div>
-
-</body>
-</html>
 @endsection
