@@ -17,11 +17,28 @@
             @error('resume') <p style="color:red">{{ $message }}</p> @enderror
         </div>
 
-        <div>
-            <label for="texte">Contenu de l'article</label>
-            <textarea name="texte" rows="10" required>{{ $article->texte }}</textarea>
-            @error('texte') <p style="color:red">{{ $message }}</p> @enderror
+        <label for="texte">Contenu de l'article (Markdown)</label>
+
+        <input type="hidden" name="texte" value="{{ old('texte') }}">
+
+        <div class="markdown-toolbar">
+            <button id="reset-button" type="button">Reset</button>
+            <button id="copy-button" type="button"><a>Copy</a></button>
+            <label>
+                <input type="checkbox" id="sync-scroll-checkbox"> Sync Scroll
+            </label>
         </div>
+
+        <div id="container">
+            <div id="edit" class="column">
+                <div id="editor" style="height: 100%;"></div>
+            </div>
+            <div id="split-divider"></div>
+            <div id="preview" class="column markdown-body">
+                <div id="output"></div>
+            </div>
+        </div>
+
 
         <div>
             <label for="image">Photo d'accroche (Obligatoire)</label>
@@ -80,4 +97,6 @@
             <button type="submit">Créer l'article</button>
         </div>
     </form>
+    @vite(['resources/js/markdown.js'])
+
 @endsection

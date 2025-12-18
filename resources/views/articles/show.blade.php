@@ -49,7 +49,7 @@
         @endif
 
         <div>
-            {!! $article->texte !!}
+            {!! Str::markdown($article->texte) !!}
         </div>
 
         <div>
