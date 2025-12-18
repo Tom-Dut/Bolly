@@ -118,23 +118,57 @@
             @endguest
         </div>
 
-        <div>
-            <h3>Commentaires ({{ $article->avis->count() }})</h3>
 
-            @forelse($article->avis as $avis)
-                <div>
-                    <div>
-                        <span>{{ $avis->user->name }}</span>
-                        <span>{{ $avis->created_at->diffForHumans() }}</span>
-                    </div>
-                    <p>{{ $avis->contenu }}</p>
-                </div>
-            @empty
-                <p>Soyez le premier à commenter cet article !</p>
-            @endforelse
+<div class="comment-box">
+    <h3>Commentaires ({{ $article->avis->count() }})</h3>
+
+    @if(session('success'))
+        <div class="alert-success">
+            {{ session('success') }}
         </div>
+    @endif
 
+    @auth
+        <form action="{{ route('articles.avis.store', $article) }}" method="POST" style="margin-bottom: 2rem;">
+            @csrf
+            <div>
+                <label for="contenu" style="font-weight: bold;">Ajouter un commentaire :</label>
+                <textarea
+                        name="contenu"
+                        id="contenu"
+                        rows="3"
+                        class="form-control"
+                        placeholder="Partagez votre avis..."
+                        required></textarea>
+
+                <button type="submit" class="btn-submit">
+                    Envoyer
+                </button>
+            </div>
+        </form>
+    @endauth
+
+    @guest
+        <p style="background-color: #f9fafb; padding: 1rem; border-radius: 0.5rem; text-align: center;">
+            Vous devez être <a href="{{ route('login') }}" style="color: blue; text-decoration: underline;">connecté</a> pour laisser un commentaire.
+        </p>
+    @endguest
+
+    <div style="margin-top: 1rem;">
+        @forelse($article->avis as $avis)
+            <div style="border-bottom: 1px solid #e5e7eb; padding: 1rem 0;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="font-weight: bold;">{{ $avis->user->name }} / Publié il y a : {{ $avis->created_at->diffForHumans() }}</span>
+                </div>
+                <p style="margin: 0;">{{ $avis->contenu }}</p>
+            </div>
+        @empty
+            <p style="font-style: italic; color: gray;">Soyez le premier à commenter cet article !</p>
+        @endforelse
     </div>
+</div>
+
+</div>
 </div>
 
 <div>
