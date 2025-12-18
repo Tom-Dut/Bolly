@@ -15,11 +15,7 @@
             <div class="flex-1">
                 <label>Photo de profil</label>
                 <div class="flex items-center">
-                    <label for="avatar">
-                        Choisir le fichier
-                    </label>
                     <input type="file" id="avatar" name="avatar" class="hidden" onchange="document.getElementById('file-name').textContent = this.files[0].name">
-                    <span id="file-name" class="text-sm text-gray-500">Pas de fichier choisi</span>
                 </div>
 
                 <p class="text-xs text-gray-500 mt-1">JPG, PNG or GIF (Max. 2Mo)</p>
