@@ -14,17 +14,17 @@ body {
 
 main {
     flex: 1;
-    /* Removed display: flex to fix layout ordering */
+    
     background-color: #FFF5E5;
 }
 
-/* Filter Section */
+
 .filter-section {
     width: 100%;
     max-width: 300px;
     text-align: left;
     align-self: flex-start;
-    /* Align to left in the flex container */
+    
     margin-bottom: 2rem;
 }
 
@@ -43,7 +43,7 @@ main {
     font-family: 'Georgia', serif;
 }
 
-/* Welcome Page Layout */
+
 .welcome-container {
     max-width: 1000px;
     margin: 0 auto;
@@ -51,16 +51,16 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* Center children horizontally */
+    
 }
 
-/* New Idea Container - Bottom Centered */
+
 .new-idea-container {
     border: 3px solid #00a651;
     border-radius: 20px;
     padding: 30px;
     margin-top: 40px;
-    /* Space after grid */
+    
     text-align: center;
     background-color: #fff8e7;
     width: 100%;
@@ -82,7 +82,7 @@ main {
     justify-items: stretch;
 }
 
-/* Responsive adjustment for grid */
+
 @media (max-width: 950px) {
     .article-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -102,13 +102,13 @@ header {
     align-items: center;
     justify-content: space-between;
     position: relative;
-    /* Anchor for logo */
+    
     z-index: 20;
 }
 
 header .logo {
     height: 160px;
-    /* Larger size */
+    
     width: auto;
     object-fit: contain;
     position: absolute;
@@ -123,7 +123,7 @@ header nav {
     justify-content: center;
     align-items: center;
     margin: 0 auto;
-    /* Centers nav between start and auth */
+    
 }
 
 header nav a {
@@ -131,9 +131,9 @@ header nav a {
     text-decoration: none;
     margin: 0 1.5rem;
     font-size: 1.4rem;
-    /* Increased size */
+    
     font-family: 'Corben', serif;
-    /* Theme font */
+    
     padding-bottom: 5px;
     border-bottom: 5px solid transparent;
     transition: border-color 0.3s;
@@ -144,17 +144,17 @@ header nav a:hover {
     border-bottom: 5px dotted #00a651;
 }
 
-/* Header Avatar & Auth Link Styles */
+
 .header-avatar {
     width: 50px;
-    /* Increased from 24px */
+    
     height: 50px;
     border-radius: 50%;
     object-fit: cover;
     vertical-align: middle;
     margin-left: 10px;
     border: 2px solid #fff;
-    /* Pop from background */
+    
 }
 
 .auth-links a {
@@ -165,19 +165,19 @@ header nav a:hover {
     margin-left: 15px;
 }
 
-/* Article Card Style (Fine Bollywood) */
+
 .bollywood-article-card {
     display: block;
     width: 100%;
-    /* Adapts to grid */
+    
     margin-bottom: 0;
-    /* Grid handles spacing */
+    
     padding: 15px;
     border-radius: 20px;
     background-color: #fff8e7;
     box-sizing: border-box;
 
-    /* Fixed Blue Border */
+    
     border: 3px solid #53A8EE;
     box-shadow: 0 0 0 2px #53A8EE, inset 0 0 0 1px #fff8e7;
 
@@ -203,7 +203,7 @@ header nav a:hover {
     font-weight: bold;
 }
 
-/* Missing Utilities */
+
 .mb-10 {
     margin-bottom: 2.5rem;
 }
@@ -212,7 +212,7 @@ header nav a:hover {
     color: #6b7280;
 }
 
-/* Resume Box */
+
 .article-resume-box {
     background-color: #fffbeb;
     padding: 1rem;
@@ -220,7 +220,7 @@ header nav a:hover {
     margin-bottom: 1.5rem;
 }
 
-/* Section Titles */
+
 .section-title {
     font-size: 1.7rem;
     font-weight: bold;
@@ -228,7 +228,7 @@ header nav a:hover {
     color: #111;
 }
 
-/* Flash Messages */
+
 .flash-message {
     padding: 0.75rem;
     border-radius: 0.25rem;
@@ -240,7 +240,7 @@ header nav a:hover {
     color: #15803d;
 }
 
-/* Meta & Views */
+
 .article-meta-block {
     color: #4b5563;
     margin-bottom: 1rem;
@@ -271,7 +271,7 @@ header .auth-links a {
     color: black;
     text-decoration: none;
     margin-left: 0;
-    /* Handled by gap */
+    
     font-size: 1.25rem;
     font-family: serif;
     display: flex;
@@ -298,7 +298,7 @@ footer {
     flex-direction: column;
 }
 
-/* Markdown Editor Styles */
+
 #container {
     display: flex;
     height: 500px;
@@ -450,7 +450,7 @@ footer {
     font-family: 'Georgia', serif;
     box-sizing: border-box;
     border: 3px solid;
-    /* Changed to solid for cleaner look */
+    
     background-origin: padding-box, border-box;
     background-clip: padding-box, border-box;
 }
@@ -519,7 +519,7 @@ footer {
 .bollywood-btn,
 .btn-submit {
     display: block;
-    /* Changed to block for centering */
+    
     text-align: center;
     width: 250px;
     margin: 30px auto 0;
@@ -529,35 +529,35 @@ footer {
     font-family: 'Georgia', serif;
     cursor: pointer;
     text-decoration: none;
-    /* For A tags */
+    
     transition: transform 0.2s, background 0.3s, color 0.3s;
     border-radius: 50px;
     border: 6px dotted #00a651;
 
-    /* Solid Base Color (Frame) */
+    
     background-color: #9370db;
-    /* Cream center overlay */
+    
     background-image: linear-gradient(#fff8e7, #fff8e7);
     background-origin: padding-box;
     background-clip: padding-box;
     background-repeat: no-repeat;
 
-    /* Center Dots: Violet Frame */
+    
     box-shadow: 0 0 0 4px #9370db, inset 0 0 0 4px #9370db;
 }
 
 .bollywood-btn:hover,
 .btn-submit:hover {
     transform: scale(1.05);
-    /* Maintain filled look on hover */
+    
     background-color: #9370db;
     background-image: linear-gradient(#9370db, #9370db);
-    /* Fill center with violet on hover? */
+    
     box-shadow: 0 0 0 4px #9370db, inset 0 0 0 4px #9370db;
     color: white;
 }
 
-/* Article Grid Layout */
+
 .article-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -569,7 +569,7 @@ footer {
 
 
 
-/* Responsive adjustment for grid */
+
 @media (max-width: 950px) {
     .article-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -582,17 +582,17 @@ footer {
     }
 }
 
-/* New Idea Container */
+
 .new-idea-container {
     border: 3px solid #00a651;
     border-radius: 20px;
     padding: 30px;
     margin: 30px auto;
     max-width: 500px;
-    /* Or match grid width? */
+    
     text-align: center;
     background-color: #fff8e7;
-    /* Ensure bg matches */
+    
 }
 
 .new-idea-container h2 {
@@ -601,11 +601,11 @@ footer {
     margin-top: 0;
 }
 
-/* Article Content Typography */
-/* Article Content Typography */
+
+
 .article-content-text {
     font-size: 1.4rem;
-    /* Significantly increased from 1.15rem */
+    
     line-height: 1.9;
     color: #333;
     font-family: 'Cambria', 'Cochin', 'Georgia', serif;
@@ -613,10 +613,10 @@ footer {
 
 .article-content-text p {
     margin-bottom: 1.5rem;
-    /* Space between paragraphs */
+    
 }
 
-/* Alerts */
+
 .bollywood-alert {
     padding: 15px 20px;
     margin-bottom: 2rem;
@@ -628,29 +628,29 @@ footer {
     justify-content: space-between;
     width: 100%;
     max-width: 800px;
-    /* Or match grid/container width */
+    
     margin-left: auto;
     margin-right: auto;
     box-sizing: border-box;
     border: 3px solid;
     background-color: #fff8e7;
-    /* Cream background */
+    
 }
 
 .alert-success {
     border-color: #00a651;
     color: #006400;
-    /* Darker green for text */
+    
     background-image: linear-gradient(rgba(0, 166, 81, 0.1), rgba(0, 166, 81, 0.1));
-    /* Subtle green tint */
+    
 }
 
 .alert-error {
     border-color: #dc2626;
     color: #991b1b;
-    /* Darker red for text */
+    
     background-image: linear-gradient(rgba(220, 38, 38, 0.1), rgba(220, 38, 38, 0.1));
-    /* Subtle red tint */
+    
 }
 
 .bollywood-alert svg {
@@ -664,19 +664,19 @@ footer {
     align-items: center;
 }
 
-/* New Article Header Layout */
+
 .article-header-row {
     display: flex;
     gap: 30px;
     margin-bottom: 3rem;
-    /* Updated margin from previous step */
+    
     align-items: center;
-    /* Center image vertically */
+    
 }
 
 .article-header-image-col {
     flex: 0 0 300px;
-    /* Fixed width for image column */
+    
 }
 
 .article-header-info-col {
@@ -688,23 +688,23 @@ footer {
 
 .article-square-image {
     display: block;
-    /* Ensure it takes box model */
+    
     background-color: #e5e7eb;
-    /* Gray placeholder background */
+    
     width: 300px;
     height: 300px;
-    /* Square */
+    
     object-fit: cover;
     border-radius: 20px;
-    /* Rounded corners */
+    
     border: 5px solid #53A8EE;
-    /* The only border requested */
+    
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .article-info-title {
     font-size: 2.8rem;
-    /* Increased from 2rem */
+    
     font-weight: bold;
     margin: 0 0 15px 0;
     color: #333;
@@ -713,7 +713,7 @@ footer {
 
 .article-info-meta {
     font-size: 1.25rem;
-    /* Increased from 1rem */
+    
     color: #555;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -727,7 +727,7 @@ footer {
 .article-details-inline {
     margin-top: 15px;
     font-size: 1.2rem;
-    /* Increased from 1rem */
+    
     color: #333;
 }
 
@@ -735,31 +735,132 @@ footer {
     margin: 5px 0;
 }
 
-/* Update resume box to remove border strictly */
+
 .article-resume-box {
     border: none;
     border-radius: 10px;
     background-color: #fff8e7;
-    /* Consistent with theme */
+    
     padding: 20px;
     margin-bottom: 1.5rem;
     font-style: italic;
 }
 
-/* Ensure details box is clean */
+
 .article-details-box {
     display: none;
 }
 
-@media (max-width: 768px) {
-    .article-header-row {
+
+
+@media (max-width: 1100px) {
+
+    
+    header {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
+        padding: 1.5rem;
+        gap: 20px;
+    }
+
+    header .logo {
+        position: static;
+        transform: none;
+        height: 200px;
+        margin-bottom: 0;
+    }
+
+    header nav {
+        margin: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header nav a {
+        font-size: 1.1rem;
+        margin: 0 10px;
+    }
+
+    header .auth-links {
+        position: static;
+        transform: none;
+        margin-top: 15px;
     }
 }
 
-/* Custom Audio Player */
+@media (max-width: 768px) {
+    
+
+    html {
+        font-size: 14px;
+        
+    }
+
+    
+    .article-header-row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .article-header-image-col {
+        flex: auto;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .article-square-image {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .article-header-info-col {
+        align-items: center;
+    }
+
+    .article-info-title {
+        font-size: 2rem;
+    }
+
+    
+    .article-form-card {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .bollywood-btn,
+    .btn-submit {
+        width: 100%;
+        
+    }
+
+    
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    
+    .footer-content {
+        flex-direction: column;
+        padding: 0 2rem;
+        align-items: center;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-section.legal {
+        justify-content: center;
+    }
+
+    .footer-section.links {
+        gap: 20px;
+        flex-direction: column;
+    }
+}
+
+
 .custom-audio-player {
     display: flex;
     align-items: center;
@@ -767,16 +868,16 @@ footer {
     background-color: #f3f4f6;
     padding: 10px 15px;
     border-radius: 50px;
-    /* Fully rounded capsule */
+    
     border: 2px solid #53A8EE;
-    /* Simple blue border */
+    
     width: 100%;
     max-width: 400px;
 }
 
 .audio-btn {
     background: #9370db;
-    /* Bollywood Purple */
+    
     color: white;
     border: none;
     border-radius: 50%;
@@ -807,7 +908,7 @@ footer {
 .audio-progress-bar {
     height: 100%;
     background: #00a651;
-    /* Bollywood Green */
+    
     width: 0%;
     border-radius: 4px;
     transition: width 0.1s linear;
@@ -815,14 +916,14 @@ footer {
 
 .audio-time {
     font-family: 'Courier New', monospace;
-    /* Monospace for steady numbers */
+    
     font-size: 0.9rem;
     color: #555;
     min-width: 45px;
     text-align: right;
 }
 
-/* Interaction Buttons (Simple Bollywood) */
+
 .btn-action-like,
 .btn-action-dislike {
     padding: 8px 16px;
@@ -834,7 +935,7 @@ footer {
     gap: 8px;
     font-weight: bold;
     background-color: white;
-    /* Clean background */
+    
     transition: all 0.3s;
     font-family: 'Georgia', serif;
     margin-top: 15px;
@@ -842,7 +943,7 @@ footer {
 
 .btn-action-like {
     border-color: #00a651;
-    /* Green */
+    
     color: #00a651;
 }
 
@@ -854,7 +955,7 @@ footer {
 
 .btn-action-dislike {
     border-color: #ef4444;
-    /* Red */
+    
     color: #ef4444;
 }
 
@@ -864,7 +965,7 @@ footer {
     color: white;
 }
 
-/* Compact Submit Button (Mini Bollywood) */
+
 .btn-submit-compact {
     display: inline-block;
     padding: 8px 20px;
@@ -873,7 +974,7 @@ footer {
     cursor: pointer;
     border-radius: 30px;
     background-color: #9370db;
-    /* Purple Base */
+    
     color: #9370db;
     background-image: linear-gradient(#fff8e7, #fff8e7);
     background-origin: padding-box;
@@ -881,10 +982,10 @@ footer {
     background-repeat: no-repeat;
     margin-top: 15px;
 
-    /* Dotted Green Border */
+    
     border: 3px dotted #00a651;
 
-    /* Double Frame Effect (Purple) */
+    
     box-shadow: 0 0 0 2px #9370db, inset 0 0 0 2px #9370db;
 
     transition: transform 0.2s;
@@ -899,21 +1000,21 @@ footer {
     color: white;
 }
 
-/* Comment Textarea - mimic .input-email */
-/* Increased spacing for article sections */
+
+
 .article-section {
     margin-bottom: 3rem;
-    /* More airy */
+    
 }
 
-/* Comment Textarea - mimic .input-email */
+
 .comment-textarea {
     width: 100%;
     padding: 18px 25px;
     border-radius: 30px;
     outline: none;
     font-size: 1.35rem;
-    /* Increased font */
+    
     font-family: 'Georgia', serif;
     box-sizing: border-box;
     border: 3px solid rgba(147, 112, 219, 0.9);
@@ -927,17 +1028,17 @@ footer {
     resize: vertical;
     min-height: 120px;
     margin-bottom: 30px;
-    /* Increased margin */
+    
 }
 
-/* Styled Comment Items */
+
 .comment-item {
     border: 2px solid #00a651;
-    /* Green frame */
+    
     border-radius: 15px;
     padding: 20px;
     margin-bottom: 25px;
-    /* Separation */
+    
     background-color: #fff;
 }
 
@@ -951,7 +1052,7 @@ footer {
 
 .comment-author {
     font-weight: bold;
-    /* Bold user name */
+    
     font-size: 1.2rem;
     color: #000;
     margin-right: 10px;
@@ -959,7 +1060,7 @@ footer {
 
 .comment-text {
     font-size: 1.2rem;
-    /* Easier to read */
+    
     line-height: 1.6;
 }
 
@@ -972,7 +1073,7 @@ footer {
     font-family: 'Georgia', serif;
 }
 
-/* PROFILE PAGE STYLES */
+
 .profile-container {
     max-width: 800px;
     margin: 0 auto;
@@ -997,7 +1098,7 @@ footer {
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid #9370db;
-    /* Purple border */
+    
     background-color: #f3f4f6;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
@@ -1025,7 +1126,7 @@ footer {
     margin-top: 40px;
 }
 
-/* Followed User Card - mimics comment-item */
+
 .followed-list {
     display: flex;
     flex-direction: column;
@@ -1034,7 +1135,7 @@ footer {
 
 .followed-item {
     border: 2px solid #00a651;
-    /* Green frame like comments */
+    
     border-radius: 15px;
     padding: 20px;
     background-color: #fff;
@@ -1076,7 +1177,7 @@ footer {
     margin-top: 20px;
 }
 
-/* Article Form Styles */
+
 .article-form-container {
     display: flex;
     justify-content: center;
@@ -1085,20 +1186,20 @@ footer {
 
 .article-form-card {
     background-color: white;
-    /* Or matching the auth card background if it has one */
+    
     width: 100%;
     max-width: 900px;
-    /* Wider for editor */
+    
     padding: 40px;
     border-radius: 30px;
-    /* Adopting the flat look if preferred, or adding subtle shadow */
+    
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .article-form-title {
     text-align: center;
     font-family: 'Georgia', serif;
-    /* or Corben based on other headers */
+    
     font-size: 2.5rem;
     margin-bottom: 30px;
     color: #333;
@@ -1113,12 +1214,12 @@ footer {
     font-weight: bold;
 }
 
-/* Reusing input styles but ensuring they work here */
+
 .article-form-card .input-field {
     margin-bottom: 20px;
 }
 
-/* File input styling fix */
+
 .article-form-card input[type="file"] {
     background: white;
     padding: 10px;
@@ -1142,6 +1243,6 @@ footer {
     border: 1px solid #ddd;
     border-radius: 0 0 15px 15px;
     overflow: hidden;
-    /* Ensure it has a height or min-height */
+    
     min-height: 400px;
 }

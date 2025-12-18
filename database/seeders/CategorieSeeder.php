@@ -17,33 +17,33 @@ class CategorieSeeder extends Seeder
     public function run(): void
     {
         $table = [
-            "Je me suis endormi dans mon fauteuil",
-            "Ne me perturbe pas quand je lis en même temps",
-            "Mes pieds se mettent à bouger",
-            "Je me lève et je fais la danse de l’épaule",
-            "Mes enfants sautent comme des cabris dans la pièce",
+            "Pour faire du sport",
+            "Pour s'endormir",
+            "Pour danser avec tout les copains",
+            "Pour diminuer le stress",
+            "Pour la stabilité du mental en SAE",
         ];
 
         foreach ($table as $t)
             Rythme::create(['texte' => $t]);
 
         $table = [
-            "Après plusieurs écoutes je n’ai toujours pas saisi la mélodie",
-            "Plusieurs écoutes sont nécessaires avant d’apprécier la mélodie",
-            "Mélodie agréable mais sans aspérité",
-            "Les refrains entrent directement dans ma tête",
-            "Que des hits taillés pour les stades"
+            "Pour les nouveaux auditeurs",
+            "Pour les amateurs de musique",
+            "Pour les mélomanes avertis",
+            "Pour les passionnés de musique",
+            "Pour les experts du son",
         ];
 
         foreach ($table as $t)
             Accessibilite::create(['texte' => $t]);
 
         $table = [
-            "Je l’ai écouté une fois mais c’est une fois de trop",
-            "Après plusieurs écoutes j’ai du mal à m’y faire",
-            "Je l’écoute facilement mais sans émotion",
-            "J’ai beaucoup de plaisir à l’écouter",
-            "Il tourne en  boucle sur ma platine"
+            "Avant d'écouter cette musique j'étais énervé, maintenant, je le suis encore plus",
+            "Cette musique est rentré par une oreille et ressortie par l'autre directement",
+            "Une musique sympa pour travailler",
+            "Au moins une fois par jour dans ma playlist",
+            "JE VIS POUR CETTE MUSIQUE!!!!",
         ];
         foreach ($table as $t)
             Conclusion::create(['texte' => $t]);

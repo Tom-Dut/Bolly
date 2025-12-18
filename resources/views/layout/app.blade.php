@@ -16,6 +16,7 @@
     <a href="{{route('accueil')}}" class="{{ Request::routeIs('accueil') ? 'active' : '' }}">Accueil</a>
     <a href="{{route('article')}}" class="{{ Request::routeIs('article') ? 'active' : '' }}">Article</a>
     <a href="{{route('apropos')}}" class="{{ Request::routeIs('apropos') ? 'active' : '' }}">A propos</a>
+    <a href="{{ route('articles.create') }}" class="{{ Request::routeIs('articles.create') ? 'active' : '' }}">Créer un article</a>
 </nav>
     <div class="auth-links">
     @auth
@@ -50,9 +51,8 @@
             </div>
         </div>
         <div class="footer-section links">
-            <a href="#">Mail</a>
-            <a href="#">blabla</a>
-            <a href="#">blabla</a>
+            <a href="mailto:contact@bloggywood.com">Mail</a>
+            <a href="{{route('apropos')}}">A propos</a>
         </div>
         <div class="footer-section legal">
              <a href="#">Mention légal</a>

@@ -1,6 +1,7 @@
 @extends('layout.app')
 
 @section('contenu')
+@auth
 <div class="article-form-container">
     <div class="article-form-card">
         <h1 class="article-form-title">Créer un nouvel article</h1>
@@ -98,6 +99,15 @@
         </form>
     </div>
 </div>
+@else
+    <div class="article-form-container">
+        <div class="article-form-card" style="text-align: center; padding: 40px; max-width: 500px;">
+            <h2 style="font-family: 'Corben', serif; color: #333; margin-bottom: 20px;">Accès requis</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; font-family: 'Georgia', serif;">Vous devez être connecté pour rédiger un article sur BloggyWood.</p>
+            <a href="{{ route('login') }}" class="btn-submit">Se connecter</a>
+        </div>
+    </div>
+@endauth
 
 @vite(['resources/js/markdown.js'])
 @endsection
