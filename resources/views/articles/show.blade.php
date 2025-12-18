@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $article->titre }}</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         .btn-like-active { background-color: #22c55e !important; color: white !important; border-color: #16a34a !important; }
         .btn-dislike-active { background-color: #ef4444 !important; color: white !important; border-color: #dc2626 !important; }
@@ -66,9 +66,9 @@
                         dislikes: {{ $article->likes()->where('nature', 0)->count() }},
                         userChoice: {{ $initialChoice }}
                     }" class="flex gap-4">
-
+                    
                     <button @click.prevent="
-                        fetch('/articles/{{ $article->id }}/like', {
+                        fetch('{{ route('articles.like', $article->id) }}', {
                         method: 'POST',
                         headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: JSON.stringify({ nature: 1 })
@@ -83,9 +83,10 @@
                             style="padding: 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 5px; border: 1px solid #ccc; transition: 0.3s;">
                         👍 <span>J'aime</span> (<span x-text="likes"></span>)
                         </button>
+                    
 
                         <button @click.prevent="
-                        fetch('/articles/{{ $article->id }}/like', {
+                        fetch('{{ route('articles.like', $article->id) }}', {
                             method: 'POST',
                             headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: JSON.stringify({ nature: 0 })
