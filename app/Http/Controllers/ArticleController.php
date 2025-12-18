@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
+use App\Notifications\NouvelNotification;
+use Illuminate\Support\Facades\Notification;
 
 class ArticleController extends Controller
 {
@@ -85,7 +87,7 @@ class ArticleController extends Controller
 
         $imagePath = $request->file('image')->store('images', 'public');
 
-        Article::create([
+        $article = Article::create([
             'titre' => $request->titre,
             'resume' => $request->resume,
             'texte' => $request->texte,
@@ -97,6 +99,10 @@ class ArticleController extends Controller
             'accessibilite_id' => $request->accessibilite_id,
             'conclusion_id' => $request->conclusion_id,
         ]);
+
+        if (auth()->user()->suiveurs()->exists()) {
+            Notification::send(auth()->user()->suiveurs, new NouvelNotification($article));
+        }
 
         return redirect()->route('accueil')->with('succes', 'Article créé avec succès');
     }
@@ -161,6 +167,18 @@ class ArticleController extends Controller
         ]);
 
         return redirect()->route('articles.show',$article)->with('success','modifié avec succes');
+    }
+
+    public function destroy(Article $article)
+    {
+        if (Auth::id() !== $article->user_id) {
+            abort(403, "Vous n'avez pas le droit de supprimer cet article.");
+        }
+        if ($article->image) {
+            Storage::disk('public')->delete($article->image);
+        }
+        $article->delete();
+        return redirect()->route('accueil')->with('success', 'Article supprimé avec succès.');
     }
 
 

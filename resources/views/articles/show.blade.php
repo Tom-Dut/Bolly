@@ -8,12 +8,41 @@
         .btn-neutral { background-color: #f3f4f6; color: #374151; }
         .article-container { max-width: 800px; margin: 0 auto; padding: 20px; }
         .article-image { max-width: 100%; border-radius: 8px; margin-bottom: 20px; }
+
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 5px; font-weight: bold; }
+        .alert-success { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-error { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
     </style>
 
     <div class="article-container">
         <div>
             <p><a href="{{ route('accueil') }}" class="text-blue-600 hover:underline">&larr; Retour à l'accueil</a></p>
-            <h1 class="text-3xl font-bold my-4">{{ $article->titre }}</h1>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                <h1 class="text-3xl font-bold my-4">{{ $article->titre }}</h1>
+
+                @auth
+                    @if(Auth::id() === $article->user_id)
+                        <div style="display: flex; gap: 10px;">
+                            {{-- Modifier --}}
+                            <a href="{{ route('articles.edit', $article) }}"
+                               style="background: #f59e0b; color: white; padding: 8px 12px; border-radius: 5px; text-decoration: none; font-weight: bold;">
+                                Modifier
+                            </a>
+
+                            <form action="{{ route('articles.destroy', $article) }}" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer cet article ?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                @endauth
+            </div>
+
             <p class="text-gray-600 mb-4">
                 Publié par <a href="{{ route('utilisateur.show', $article->editeur) }}" class="font-bold underline">{{ $article->editeur->name }}</a>
                 le {{ $article->created_at->format('d/m/Y') }}
