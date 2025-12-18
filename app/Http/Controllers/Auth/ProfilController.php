@@ -45,9 +45,26 @@ class ProfilController {
 
         $articles = $user->mesArticles()->get();
 
+        $mesRythmesIds = $user->likes()
+            ->where('nature', 1)
+            ->pluck('articles.rythme_id')
+            ->unique()
+            ->toArray();
+
+
+        $usersSimilaires = User::where('id', '!=', $user->id)
+            ->whereHas('likes', function ($query) use ($mesRythmesIds) {
+                $query->where('likes.nature', 1);
+                $query->whereIn('articles.rythme_id', $mesRythmesIds);
+        })
+            ->inRandomOrder()
+            ->take(3)
+            ->get();
+
         return view('personnel.show', [
             'user' => $user,
             'articles' => $articles,
+            'usersSimilaires' => $usersSimilaires,
 //            'twoFactorEnabled' => $user->hasEnabledTwoFactorAuthentication(),
 //            'recoveryCodesCount' => $this->getRecoveryCodesCount($user),
 //            'sessions' => $this->getActiveSessions($request), // Optionnel

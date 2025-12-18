@@ -3,7 +3,6 @@
 @section('contenu')
     <div class="flex justify-between items-center mb-8">
         <div>
-            {{-- L'avatar ne s'affiche pas --}}
             <img src="{{ $user->avatar_url }}" alt="Avatar" >
         </div>
         <div>
@@ -43,6 +42,38 @@
             </ul>
         @else
             <p>Aucun utilisateur suivi.</p>
+        @endif
+    </div>
+
+    <div class="mt-8 p-6 bg-white rounded shadow">
+        <h3 class="text-xl font-bold mb-4">🤝 Profils suggérés pour vous</h3>
+        <p class="text-gray-600 mb-4">
+            Basé sur les rythmes musicaux que vous aimez, ces personnes pourraient avoir des goûts similaires aux vôtres.
+        </p>
+
+        @if($usersSimilaires->count() > 0)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @foreach($usersSimilaires as $amiPotentiel)
+                    <div class="border rounded p-4 flex items-center gap-4 hover:bg-gray-50 transition">
+                        <div>
+                            <p class="font-bold">{{ $amiPotentiel->name }}</p>
+                            <p class="text-xs text-gray-500">
+                                Membre depuis {{ $amiPotentiel->created_at->format('Y') }}
+                            </p>
+                            <a href="{{ route('utilisateur.show', $amiPotentiel) }}" class="text-blue-600 text-sm hover:underline">
+                                Voir le profil
+                            </a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="p-4 bg-yellow-50 text-yellow-800 rounded border border-yellow-200">
+                <p>
+                    Pas encore de suggestions !
+                    Commencez par "Liker" 👍 des articles pour que nous puissions trouver des gens qui ont les mêmes goûts que vous.
+                </p>
+            </div>
         @endif
     </div>
 
