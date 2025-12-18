@@ -130,19 +130,39 @@ header nav a {
     color: black;
     text-decoration: none;
     margin: 0 1.5rem;
-    font-size: 1.125rem;
-    font-family: sans-serif;
+    font-size: 1.4rem;
+    /* Increased size */
+    font-family: 'Corben', serif;
+    /* Theme font */
     padding-bottom: 5px;
-    /* Add space for border */
     border-bottom: 5px solid transparent;
-    /* Reserve space to prevent jump */
     transition: border-color 0.3s;
 }
 
 header nav a.active,
 header nav a:hover {
-    /* Bollywood Underline Style */
     border-bottom: 5px dotted #00a651;
+}
+
+/* Header Avatar & Auth Link Styles */
+.header-avatar {
+    width: 50px;
+    /* Increased from 24px */
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-left: 10px;
+    border: 2px solid #fff;
+    /* Pop from background */
+}
+
+.auth-links a {
+    color: black;
+    text-decoration: none;
+    font-family: 'Corben', serif;
+    font-size: 1.2rem;
+    margin-left: 15px;
 }
 
 /* Article Card Style (Fine Bollywood) */
@@ -1054,4 +1074,74 @@ footer {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.5rem;
     margin-top: 20px;
+}
+
+/* Article Form Styles */
+.article-form-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.article-form-card {
+    background-color: white;
+    /* Or matching the auth card background if it has one */
+    width: 100%;
+    max-width: 900px;
+    /* Wider for editor */
+    padding: 40px;
+    border-radius: 30px;
+    /* Adopting the flat look if preferred, or adding subtle shadow */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.article-form-title {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    /* or Corben based on other headers */
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.article-form-label {
+    display: block;
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Reusing input styles but ensuring they work here */
+.article-form-card .input-field {
+    margin-bottom: 20px;
+}
+
+/* File input styling fix */
+.article-form-card input[type="file"] {
+    background: white;
+    padding: 10px;
+    border: 3px solid #00a651;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.markdown-toolbar {
+    background: #f3f4f6;
+    padding: 10px;
+    border-radius: 15px 15px 0 0;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#container {
+    border: 1px solid #ddd;
+    border-radius: 0 0 15px 15px;
+    overflow: hidden;
+    /* Ensure it has a height or min-height */
+    min-height: 400px;
 }

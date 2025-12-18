@@ -164,6 +164,20 @@
 
         <div class="document-card">
             <div class="document-header">
+                <span class="pdf-icon">📄</span>
+                <h3>Charte graphique logo</h3>
+            </div>
+            <p class="document-description">
+                Charte graphique et logo du site.
+            </p>
+            <iframe src="{{ url('Document/Charte-graphique-logo-v2.pdf') }}" class="pdf-preview"></iframe>
+            <a href="{{ url('Document/Charte-graphique-logo-v2.pdf') }}" class="download-btn" download>
+                ⬇️ Télécharger Charte graphique logo
+            </a>
+        </div>
+
+        <div class="document-card">
+            <div class="document-header">
                 <span class="pdf-icon">🎥</span>
                 <h3>Présentation Vidéo</h3>
             </div>

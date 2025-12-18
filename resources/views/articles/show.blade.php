@@ -14,8 +14,12 @@
         .alert-error { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
     </style>
 
-    <div class="article-container">
-        
+    <div class="article-container" style="position: relative;">
+        <!-- Back Button (Positioned Absolute Left) -->
+        <a href="{{ route('accueil') }}" class="btn-submit-compact" style="position: absolute; left: -140px; top: 0; text-decoration: none; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+
         <!-- HEADER ROW: Image Left | Info Right -->
         <div class="article-header-row">
             <!-- Left: Square Image -->
@@ -25,7 +29,6 @@
 
             <!-- Right: Info -->
             <div class="article-header-info-col">
-                <a href="{{ route('accueil') }}" class="back-link" style="align-self: flex-start; margin-bottom: 10px;">&larr; Retour</a>
                 
                 <h1 class="article-info-title">{{ $article->titre }}</h1>
                 
