@@ -24,9 +24,9 @@
         <form id="logout" action="{{route("logout")}}" method="post">
             @csrf
         </form>
-        <a href="{{route("personnel.show")}}">
+        <a href="{{route("personnel.show")}}" style="display: flex; align-items: center; text-decoration: none;">
             {{Auth::user()->name}}
-            <img src="{{ Auth::user()->avatar_url }}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-left: 5px;">
+            <img src="{{ Auth::user()->avatar_url }}" alt="Avatar" class="header-avatar">
         </a>
     @else
         <a href="{{route("login")}}">Connexion</a>
