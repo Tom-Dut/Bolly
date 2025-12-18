@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AvisController;
 use App\Models\Article;
 use App\Http\Controllers\Auth\ProfilController;
 use App\Models\Rythme;
@@ -40,6 +41,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/articles/{article}/like', [ArticleController::class, 'like'])
         ->name('articles.like')
         ->middleware('auth');
+
+    Route::post('/articles/{article}/avis', [AvisController::class, 'store'])
+        ->name('articles.avis.store');
 });
 
 Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
