@@ -141,32 +141,31 @@ class ArticleController extends Controller
             abort(403);
         }
 
-        $request->validate([
+        $validated = $request->validate([
             'titre' => 'required|string',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:10000',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:10000',
             'media' => 'required|url',
+            'en_ligne' => 'nullable',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
         ]);
 
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+
         if ($request->hasFile('image')) {
-            if($article->imagePath) Storage::disk('public')->delete($article->imagePath);
-            $imagePath = $request->file('image')->store('images', 'public');
+            if($article->image) {
+                Storage::disk('public')->delete($article->image);
+            }
+            // Sauvegarder la nouvelle
+            $validated['image'] = $request->file('image')->store('images', 'public');
         }
 
-        $article->update([
-            'titre' => $request->titre,
-            'resume' => $request->resume,
-            'texte' => $request->texte,
-            'image' => $imagePath,
-            'media' => $request->media,
-            'en_ligne' => $request->en_ligne,
-        ]);
+        $article->update($validated);
 
-        return redirect()->route('articles.show',$article)->with('success','modifié avec succes');
+        return redirect()->route('articles.show', $article)->with('success', 'Article modifié avec succès');
     }
 
     public function destroy(Article $article)
