@@ -15,12 +15,12 @@
 <nav class="menu">
     <a href="{{route('accueil')}}" class="{{ Request::routeIs('accueil') ? 'active' : '' }}">Accueil</a>
     <a href="{{route('article')}}" class="{{ Request::routeIs('article') ? 'active' : '' }}">Article</a>
-    <a href="#">Contact</a>
+    <a href="{{route('apropos')}}" class="{{ Request::routeIs('apropos') ? 'active' : '' }}">A propos</a>
 </nav>
     <div class="auth-links">
     @auth
         <a href="{{route("logout")}}"
-           onclick="document.getElementById('logout').submit(); return false;">Logout</a>
+           onclick="document.getElementById('logout').submit(); return false;">Déconnexion</a>
         <form id="logout" action="{{route("logout")}}" method="post">
             @csrf
         </form>
@@ -29,8 +29,8 @@
             <img src="{{ Auth::user()->avatar_url }}" alt="Avatar" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-left: 5px;">
         </a>
     @else
-        <a href="{{route("login")}}">Login</a>
-        <a href="{{route("register")}}">Register</a>
+        <a href="{{route("login")}}">Connexion</a>
+        <a href="{{route("register")}}">Inscription</a>
     @endauth
     </div>
 </header>

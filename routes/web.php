@@ -13,9 +13,9 @@ use App\Http\Controllers\ArticleController;
 
 Route::get('/', [ArticleController::class, 'index'])->name('accueil');
 
-Route::get('/contact', function () {
-    return view('contact');
-})->name("contact");
+Route::get('/apropos', function () {
+    return view('apropos');
+})->name("apropos");
 
 Route::get('/article', function () {
     return view('article');

@@ -15,26 +15,46 @@
     </style>
 
     <div class="article-container">
-        <div>
-            <p><a href="{{ route('accueil') }}" class="text-blue-600 hover:underline">&larr; Retour à l'accueil</a></p>
+        
+        <!-- HEADER ROW: Image Left | Info Right -->
+        <div class="article-header-row">
+            <!-- Left: Square Image -->
+            <div class="article-header-image-col">
+                <img src="{{ Str::startsWith($article->image, '/') ? asset($article->image) : asset('storage/' . $article->image) }}" alt="{{ $article->titre }} " class="article-square-image"/>
+            </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                <h1 class="text-3xl font-bold my-4">{{ $article->titre }}</h1>
+            <!-- Right: Info -->
+            <div class="article-header-info-col">
+                <a href="{{ route('accueil') }}" class="back-link" style="align-self: flex-start; margin-bottom: 10px;">&larr; Retour</a>
+                
+                <h1 class="article-info-title">{{ $article->titre }}</h1>
+                
+                <div class="article-info-meta">
+                    <p>
+                        Publié par <a href="{{ route('utilisateur.show', $article->editeur) }}">{{ $article->editeur->name }}</a><br>
+                        le {{ $article->created_at->format('d/m/Y') }}
+                    </p>
+                    <p class="article-views">Vu {{ $article->nb_vues }} fois</p>
+                </div>
+
+                <div class="article-details-inline">
+                    <p><strong>Rythme :</strong> {{ $article->rythme->nom ?? $article->rythme->texte }}</p>
+                    <p><strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? $article->accessibilite->texte }}</p>
+                    <p><strong>Conclusion :</strong> {{ $article->conclusion->nom ?? $article->conclusion->texte }}</p>
+                </div>
 
                 @auth
                     @if(Auth::id() === $article->user_id)
-                        <div style="display: flex; gap: 10px;">
-                            {{-- Modifier --}}
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
                             <a href="{{ route('articles.edit', $article) }}"
-                               style="background: #f59e0b; color: white; padding: 8px 12px; border-radius: 5px; text-decoration: none; font-weight: bold;">
+                               style="background: #f59e0b; color: white; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 0.9rem;">
                                 Modifier
                             </a>
-
-                            <form action="{{ route('articles.destroy', $article) }}" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer cet article ?');">
+                            <form action="{{ route('articles.destroy', $article) }}" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer cet article ?');" style="display:inline;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
-                                        style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                                        style="background: #ef4444; color: white; padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.9rem;">
                                     Supprimer
                                 </button>
                             </form>
@@ -42,44 +62,88 @@
                     @endif
                 @endauth
             </div>
-
-            <p class="text-gray-600 mb-4">
-                Publié par <a href="{{ route('utilisateur.show', $article->editeur) }}" class="font-bold underline">{{ $article->editeur->name }}</a>
-                le {{ $article->created_at->format('d/m/Y') }}
-            </p>
-            <p class="text-sm text-gray-500">Article vu {{ $article->nb_vues }} fois</p>
         </div>
 
-        <div>
-            <img src="{{ asset('storage/' . $article->image) }}" alt="Image article" class="article-image">
-        </div>
 
-        <div class="bg-gray-100 p-4 rounded-lg mb-6">
-            <p><strong>Rythme :</strong> {{ $article->rythme->nom ?? $article->rythme->texte }}</p>
-            <p><strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? $article->accessibilite->texte }}</p>
-            <p><strong>Conclusion :</strong> {{ $article->conclusion->nom ?? $article->conclusion->texte }}</p>
-        </div>
-
-        <div class="bg-yellow-50 p-4 border-l-4 border-yellow-400 mb-6">
-            <strong>Résumé :</strong> {{ $article->resume }}
-        </div>
 
         @if($article->media)
             <div class="mb-6">
                 <p class="font-bold mb-2">Écouter l'extrait :</p>
-                <audio controls class="w-full">
-                    <source src="{{ $article->media }}" type="audio/mp3">
-                    Votre navigateur ne supporte pas l'audio.
-                </audio>
+                
+                <!-- Custom Alpine.js Audio Player -->
+                <div x-data="{
+                    playing: false,
+                    audio: null,
+                    progress: 0,
+                    currentTime: '0:00',
+                    duration: '0:00',
+                    initAudio() {
+                        this.audio = this.$refs.audioElement;
+                        this.audio.addEventListener('timeupdate', () => {
+                            this.progress = (this.audio.currentTime / this.audio.duration) * 100;
+                            this.currentTime = this.formatTime(this.audio.currentTime);
+                        });
+                        this.audio.addEventListener('loadedmetadata', () => {
+                            this.duration = this.formatTime(this.audio.duration);
+                        });
+                        this.audio.addEventListener('ended', () => {
+                            this.playing = false;
+                            this.progress = 0;
+                            this.currentTime = '0:00';
+                            this.audio.currentTime = 0;
+                        });
+                    },
+                    togglePlay() {
+                        if (this.playing) {
+                            this.audio.pause();
+                        } else {
+                            this.audio.play();
+                        }
+                        this.playing = !this.playing;
+                    },
+                    seek(e) {
+                        const rect = e.target.getBoundingClientRect();
+                        const pos = (e.clientX - rect.left) / rect.width;
+                        this.audio.currentTime = pos * this.audio.duration;
+                    },
+                    formatTime(seconds) {
+                        const m = Math.floor(seconds / 60);
+                        const s = Math.floor(seconds % 60);
+                        return `${m}:${s < 10 ? '0' : ''}${s}`;
+                    }
+                }" x-init="initAudio()" class="custom-audio-player">
+                    
+                    <audio x-ref="audioElement" src="{{ $article->media }}" preload="metadata"></audio>
+
+                    <button @click="togglePlay()" class="audio-btn">
+                        <span x-show="!playing">▶</span>
+                        <span x-show="playing" style="display: none;">❚❚</span>
+                    </button>
+
+                    <div class="audio-progress-container" @click="seek($event)">
+                        <div class="audio-progress-bar" :style="`width: ${progress}%`"></div>
+                    </div>
+
+                    <div class="audio-time" x-text="currentTime">0:00</div>
+                </div>
             </div>
         @endif
 
-        <div class="prose max-w-none mb-8">
-            {!! Str::markdown($article->texte) !!}
+        <div class="article-resume-box">
+            <strong>Résumé :</strong> {{ $article->resume }}
+        </div>
+
+
+
+        <!-- CONTENT SECTION -->
+        <div class="article-section article-body">
+            <div class="article-content-text">
+                {!! Str::markdown($article->texte) !!}
+            </div>
         </div>
 
         <div class="mb-10">
-            <h3 class="text-xl font-bold mb-4">Avis des lecteurs</h3>
+            <h3 class="section-title">Avis des lecteurs</h3>
 
             @auth
                 @php
@@ -92,7 +156,7 @@
                         dislikes: {{ $article->likes()->where('nature', 0)->count() }},
                         userChoice: {{ $initialChoice }},
                         isLoading: false
-                    }" class="flex gap-4">
+                    }" class="vote-container">
 
                     <button @click.prevent.stop="
                         if(isLoading) return;
@@ -114,9 +178,8 @@
                             isLoading = false;
                         })
                         .catch(() => isLoading = false)"
-                            :class="userChoice === 1 ? 'btn-like-active' : 'btn-neutral'"
-                            :disabled="isLoading"
-                            style="padding: 10px 20px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 8px; border: 1px solid #ccc; transition: 0.3s;">
+                            :class="userChoice === 1 ? 'btn-action-like active' : 'btn-action-like'"
+                            :disabled="isLoading">
                         👍 <span>J'aime</span> (<span x-text="likes"></span>)
                     </button>
 
@@ -140,17 +203,16 @@
                             isLoading = false;
                         })
                         .catch(() => isLoading = false)"
-                            :class="userChoice === 0 ? 'btn-dislike-active' : 'btn-neutral'"
-                            :disabled="isLoading"
-                            style="padding: 10px 20px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 8px; border: 1px solid #ccc; transition: 0.3s;">
+                            :class="userChoice === 0 ? 'btn-action-dislike active' : 'btn-action-dislike'"
+                            :disabled="isLoading">
                         👎 <span>J'aime pas</span> (<span x-text="dislikes"></span>)
                     </button>
                 </div>
             @endauth
 
             @guest
-                <div class="bg-gray-100 p-4 rounded text-center">
-                    <p class="mb-2"><a href="{{ route('login') }}" class="text-blue-600 underline font-bold">Connectez-vous</a> pour voter.</p>
+                <div class="guest-vote-box">
+                    <p class="mb-2"><a href="{{ route('login') }}" class="login-link">Connectez-vous</a> pour voter.</p>
                     <p>
                         👍 <strong>{{ $article->likes->where('pivot.nature', 1)->count() }}</strong> J'aime &nbsp;|&nbsp;
                         👎 <strong>{{ $article->likes->where('pivot.nature', 0)->count() }}</strong> J'aime pas
@@ -159,63 +221,63 @@
             @endguest
         </div>
 
-        <div class="comment-box mt-10 border-t pt-6">
-            <h3 class="text-xl font-bold mb-4">Commentaires ({{ $article->avis->count() }})</h3>
+        <div class="comment-box">
+            <h3 class="section-title comment-title">Commentaires ({{ $article->avis->count() }})</h3>
 
             @if(session('success'))
-                <div class="bg-green-100 text-green-700 p-3 rounded mb-4">
+                <div class="flash-message flash-success">
                     {{ session('success') }}
                 </div>
             @endif
 
             @auth
-                <form action="{{ route('articles.avis.store', $article) }}" method="POST" class="mb-8">
-                    @csrf
-                    <div class="flex flex-col gap-2">
-                        <label for="contenu" class="font-bold">Ajouter un commentaire :</label>
-                        <textarea
-                                name="contenu"
-                                id="contenu"
-                                rows="3"
-                                class="w-full p-2 border rounded"
-                                placeholder="Partagez votre avis..."
-                                required></textarea>
+            <form action="{{ route('articles.avis.store', $article) }}" method="POST" class="comment-form">
+                @csrf
+                <div class="comment-form-inner">
+                    <label for="contenu" class="comment-label">Un avis?</label>
+                    <textarea
+                            name="contenu"
+                            id="contenu"
+                            rows="3"
+                            class="comment-textarea"
+                            placeholder="Partagez votre avis..."
+                            required></textarea> <!-- Added border style to match mockup box -->
 
-                        <button type="submit" class="self-start bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                            Envoyer
-                        </button>
-                    </div>
-                </form>
+                    <button type="submit" class="btn-submit-compact">
+                        Envoyer
+                    </button>
+                </div>
+            </form>
             @endauth
 
             @guest
-                <p class="bg-gray-50 p-4 rounded text-center mb-6">
-                    Vous devez être <a href="{{ route('login') }}" class="text-blue-600 underline">connecté</a> pour laisser un commentaire.
+                <p class="guest-comment-box">
+                    Vous devez être <a href="{{ route('login') }}" class="login-link">connecté</a> pour laisser un commentaire.
                 </p>
             @endguest
 
-            <div class="space-y-4">
+            <div class="comments-list">
                 @forelse($article->avis as $avis)
-                    <div class="border-b pb-4">
-                        <div class="flex justify-between items-center mb-1 text-sm text-gray-600">
-                            <span class="font-bold text-gray-900">{{ $avis->user->name }}</span>
+                    <div class="comment-item">
+                        <div class="comment-meta">
+                            <span class="comment-author">{{ $avis->user->name }}</span>
                             <span>{{ $avis->created_at->diffForHumans() }}</span>
                         </div>
-                        <p class="text-gray-800">{{ $avis->contenu }}</p>
+                        <p class="comment-text">{{ $avis->contenu }}</p>
                     </div>
                 @empty
-                    <p class="text-gray-500 italic">Soyez le premier à commenter cet article !</p>
+                    <p class="no-comments">Soyez le premier à commenter cet article !</p>
                 @endforelse
             </div>
         </div>
 
-        <div class="mt-10 pt-6 border-t">
-            <h3 class="text-xl font-bold mb-4">Articles Similaires :</h3>
+        <div class="similar-articles-container">
+            <h3 class="section-title">Articles Similaires :</h3>
             @if($articlesSimilaires->count() > 0)
-                <ul class="list-disc pl-5">
+                <ul class="similar-list">
                     @foreach($articlesSimilaires as $similaire)
-                        <li class="mb-2">
-                            <a href="{{ route('articles.show', $similaire ) }}" class="text-blue-600 hover:underline font-medium">
+                        <li class="similar-item">
+                            <a href="{{ route('articles.show', $similaire ) }}" class="similar-link">
                                 {{ $similaire->titre }}
                             </a>
                         </li>
@@ -228,3 +290,4 @@
 
     </div>
 @endsection
+

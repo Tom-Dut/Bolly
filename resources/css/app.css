@@ -97,7 +97,7 @@ main {
 
 header {
     background: linear-gradient(90deg, #996122 0%, #FFA238 100%);
-    padding: 1.25rem 2rem;
+    padding: 2.75rem 2.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -183,6 +183,60 @@ header nav a:hover {
     font-weight: bold;
 }
 
+/* Missing Utilities */
+.mb-10 {
+    margin-bottom: 2.5rem;
+}
+
+.text-gray-500 {
+    color: #6b7280;
+}
+
+/* Resume Box */
+.article-resume-box {
+    background-color: #fffbeb;
+    padding: 1rem;
+    border-left: 4px solid #facc15;
+    margin-bottom: 1.5rem;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.7rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #111;
+}
+
+/* Flash Messages */
+.flash-message {
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.flash-success {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+/* Meta & Views */
+.article-meta-block {
+    color: #4b5563;
+    margin-bottom: 1rem;
+}
+
+.article-views {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.author-link {
+    font-weight: bold;
+    text-decoration: underline;
+    color: inherit;
+}
+
 header .auth-links {
     display: flex;
     align-items: center;
@@ -217,7 +271,6 @@ footer {
     justify-content: space-between;
     align-items: flex-start;
     padding: 0 5rem;
-    margin-bottom: 4rem;
 }
 
 .footer-section.social {
@@ -376,41 +429,30 @@ footer {
     font-size: 1.25rem;
     font-family: 'Georgia', serif;
     box-sizing: border-box;
-    border: 6px dotted;
-    /* Reverted to 6px for smaller dots */
+    border: 3px solid;
+    /* Changed to solid for cleaner look */
     background-origin: padding-box, border-box;
     background-clip: padding-box, border-box;
-    /* Base shadow removed, specific alignment handled in subclasses */
 }
 
 .input-green,
 .input-email {
     border-color: rgba(147, 112, 219, 0.9);
-    /* Solid Base Color (Frame) fills border area and gaps */
     background-color: #00a651;
-    /* Cream center overlay */
     background-image: linear-gradient(#fff8e7, #fff8e7);
     background-origin: padding-box;
     background-clip: padding-box;
     background-repeat: no-repeat;
-
-    /* Center Dots: 4px Solid Out + 6px Dots + 4px Solid In */
-    box-shadow: 0 0 0 4px #00a651, inset 0 0 0 4px #00a651;
 }
 
 .input-blue,
 .input-password {
     border-color: #00a651;
-    /* Solid Base Color (Frame) */
     background-color: #53A8EE;
-    /* Cream center overlay */
     background-image: linear-gradient(#fff8e7, #fff8e7);
     background-origin: padding-box;
     background-clip: padding-box;
     background-repeat: no-repeat;
-
-    /* Center Dots */
-    box-shadow: 0 0 0 4px #53A8EE, inset 0 0 0 4px #53A8EE;
 }
 
 .error-msg {
@@ -456,8 +498,8 @@ footer {
 
 .bollywood-btn,
 .btn-submit {
-    display: inline-block;
-    /* Changed to inline-block for reuse */
+    display: block;
+    /* Changed to block for centering */
     text-align: center;
     width: 250px;
     margin: 30px auto 0;
@@ -537,4 +579,479 @@ footer {
     font-family: 'Georgia', serif;
     color: #333;
     margin-top: 0;
+}
+
+/* Article Content Typography */
+/* Article Content Typography */
+.article-content-text {
+    font-size: 1.4rem;
+    /* Significantly increased from 1.15rem */
+    line-height: 1.9;
+    color: #333;
+    font-family: 'Cambria', 'Cochin', 'Georgia', serif;
+}
+
+.article-content-text p {
+    margin-bottom: 1.5rem;
+    /* Space between paragraphs */
+}
+
+/* Alerts */
+.bollywood-alert {
+    padding: 15px 20px;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    font-family: 'Georgia', serif;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 800px;
+    /* Or match grid/container width */
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    border: 3px solid;
+    background-color: #fff8e7;
+    /* Cream background */
+}
+
+.alert-success {
+    border-color: #00a651;
+    color: #006400;
+    /* Darker green for text */
+    background-image: linear-gradient(rgba(0, 166, 81, 0.1), rgba(0, 166, 81, 0.1));
+    /* Subtle green tint */
+}
+
+.alert-error {
+    border-color: #dc2626;
+    color: #991b1b;
+    /* Darker red for text */
+    background-image: linear-gradient(rgba(220, 38, 38, 0.1), rgba(220, 38, 38, 0.1));
+    /* Subtle red tint */
+}
+
+.bollywood-alert svg {
+    height: 24px;
+    width: 24px;
+    margin-right: 15px;
+}
+
+.bollywood-alert .alert-content {
+    display: flex;
+    align-items: center;
+}
+
+/* New Article Header Layout */
+.article-header-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 3rem;
+    /* Updated margin from previous step */
+    align-items: center;
+    /* Center image vertically */
+}
+
+.article-header-image-col {
+    flex: 0 0 300px;
+    /* Fixed width for image column */
+}
+
+.article-header-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.article-square-image {
+    display: block;
+    /* Ensure it takes box model */
+    background-color: #e5e7eb;
+    /* Gray placeholder background */
+    width: 300px;
+    height: 300px;
+    /* Square */
+    object-fit: cover;
+    border-radius: 20px;
+    /* Rounded corners */
+    border: 5px solid #53A8EE;
+    /* The only border requested */
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.article-info-title {
+    font-size: 2.8rem;
+    /* Increased from 2rem */
+    font-weight: bold;
+    margin: 0 0 15px 0;
+    color: #333;
+    line-height: 1.1;
+}
+
+.article-info-meta {
+    font-size: 1.25rem;
+    /* Increased from 1rem */
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.article-info-meta a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.article-details-inline {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    /* Increased from 1rem */
+    color: #333;
+}
+
+.article-details-inline p {
+    margin: 5px 0;
+}
+
+/* Update resume box to remove border strictly */
+.article-resume-box {
+    border: none;
+    border-radius: 10px;
+    background-color: #fff8e7;
+    /* Consistent with theme */
+    padding: 20px;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+/* Ensure details box is clean */
+.article-details-box {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .article-header-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* Custom Audio Player */
+.custom-audio-player {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #f3f4f6;
+    padding: 10px 15px;
+    border-radius: 50px;
+    /* Fully rounded capsule */
+    border: 2px solid #53A8EE;
+    /* Simple blue border */
+    width: 100%;
+    max-width: 400px;
+}
+
+.audio-btn {
+    background: #9370db;
+    /* Bollywood Purple */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+}
+
+.audio-btn:hover {
+    background: #805bb5;
+}
+
+.audio-progress-container {
+    flex: 1;
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.audio-progress-bar {
+    height: 100%;
+    background: #00a651;
+    /* Bollywood Green */
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+.audio-time {
+    font-family: 'Courier New', monospace;
+    /* Monospace for steady numbers */
+    font-size: 0.9rem;
+    color: #555;
+    min-width: 45px;
+    text-align: right;
+}
+
+/* Interaction Buttons (Simple Bollywood) */
+.btn-action-like,
+.btn-action-dislike {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 2px solid;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    background-color: white;
+    /* Clean background */
+    transition: all 0.3s;
+    font-family: 'Georgia', serif;
+    margin-top: 15px;
+}
+
+.btn-action-like {
+    border-color: #00a651;
+    /* Green */
+    color: #00a651;
+}
+
+.btn-action-like:hover,
+.btn-action-like.active {
+    background-color: #00a651;
+    color: white;
+}
+
+.btn-action-dislike {
+    border-color: #ef4444;
+    /* Red */
+    color: #ef4444;
+}
+
+.btn-action-dislike:hover,
+.btn-action-dislike.active {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Compact Submit Button (Mini Bollywood) */
+.btn-submit-compact {
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    border-radius: 30px;
+    background-color: #9370db;
+    /* Purple Base */
+    color: #9370db;
+    background-image: linear-gradient(#fff8e7, #fff8e7);
+    background-origin: padding-box;
+    background-clip: padding-box;
+    background-repeat: no-repeat;
+    margin-top: 15px;
+
+    /* Dotted Green Border */
+    border: 3px dotted #00a651;
+
+    /* Double Frame Effect (Purple) */
+    box-shadow: 0 0 0 2px #9370db, inset 0 0 0 2px #9370db;
+
+    transition: transform 0.2s;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.btn-submit-compact:hover {
+    transform: scale(1.05);
+    background-color: #9370db;
+    background-image: linear-gradient(#9370db, #9370db);
+    color: white;
+}
+
+/* Comment Textarea - mimic .input-email */
+/* Increased spacing for article sections */
+.article-section {
+    margin-bottom: 3rem;
+    /* More airy */
+}
+
+/* Comment Textarea - mimic .input-email */
+.comment-textarea {
+    width: 100%;
+    padding: 18px 25px;
+    border-radius: 30px;
+    outline: none;
+    font-size: 1.35rem;
+    /* Increased font */
+    font-family: 'Georgia', serif;
+    box-sizing: border-box;
+    border: 3px solid rgba(147, 112, 219, 0.9);
+
+    background-color: #00a651;
+    background-image: linear-gradient(#fff8e7, #fff8e7);
+    background-origin: padding-box;
+    background-clip: padding-box;
+    background-repeat: no-repeat;
+
+    resize: vertical;
+    min-height: 120px;
+    margin-bottom: 30px;
+    /* Increased margin */
+}
+
+/* Styled Comment Items */
+.comment-item {
+    border: 2px solid #00a651;
+    /* Green frame */
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    /* Separation */
+    background-color: #fff;
+}
+
+.comment-meta {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #555;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 10px;
+}
+
+.comment-author {
+    font-weight: bold;
+    /* Bold user name */
+    font-size: 1.2rem;
+    color: #000;
+    margin-right: 10px;
+}
+
+.comment-text {
+    font-size: 1.2rem;
+    /* Easier to read */
+    line-height: 1.6;
+}
+
+.comment-label {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+}
+
+/* PROFILE PAGE STYLES */
+.profile-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-avatar-container {
+    margin-bottom: 20px;
+    display: inline-block;
+    position: relative;
+}
+
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #9370db;
+    /* Purple border */
+    background-color: #f3f4f6;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-name {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.profile-date {
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+}
+
+.profile-section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 40px;
+}
+
+/* Followed User Card - mimics comment-item */
+.followed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.followed-item {
+    border: 2px solid #00a651;
+    /* Green frame like comments */
+    border-radius: 15px;
+    padding: 20px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.followed-info {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.btn-profile-action {
+    display: inline-block;
+    margin-top: 10px;
+    color: #9370db;
+    text-decoration: underline;
+    font-size: 1rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.notification-empty {
+    color: #777;
+    font-style: italic;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 20px;
 }
