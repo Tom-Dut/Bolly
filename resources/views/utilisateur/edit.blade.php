@@ -10,9 +10,7 @@
 
         <div>
             <div>
-                @if($user->avatar)
-                    <img src="{{ $user->avatar }}" alt="Avatar">
-                @endif
+                <img src="{{ $user->avatar_url }}" alt="Avatar" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
             </div>
             <div class="flex-1">
                 <label>Photo de profil</label>
