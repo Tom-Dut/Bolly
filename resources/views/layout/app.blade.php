@@ -6,7 +6,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-@vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
+    @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 <header>
@@ -36,10 +37,27 @@
 </main>
 
 <footer>
-    <h2>Nos Réseaux</h2>
-    <h2>Mention Légale</h2>
-    <p>©Blogywood. Tous droits réservés.</p>
-
+    <div class="footer-content">
+        <div class="footer-section social">
+            <h3>Nos réseaux</h3>
+            <div class="icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-square"></i></a>
+            </div>
+        </div>
+        <div class="footer-section links">
+            <a href="#">Mail</a>
+            <a href="#">blabla</a>
+            <a href="#">blabla</a>
+        </div>
+        <div class="footer-section legal">
+             <a href="#">Mention légal</a>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        <p><strong>@Blogywood</strong></p>
+    </div>
 </footer>
 </body>
 </html>
